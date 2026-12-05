@@ -1,5 +1,5 @@
 PackageIdentifier: Trimaxion.Agent
-PackageVersion: 3.0.0
+PackageVersion: 3.1.0
 InstallerType: nullsoft
 Scope: user
 UpgradeBehavior: install
@@ -11,7 +11,7 @@ InstallerSwitches:
   SilentWithProgress: /S
 Installers:
   - Architecture: x64
-    InstallerUrl: https://github.com/ValeryMatsiukevich/TrimaxionAgent/releases/download/v3.0.0/Trimaxion-Agent-Setup-3.0.0.exe
-    InstallerSha256: 8538f08abce443dc6909cdca97614d748a1fb7825329dd55708f0e37f40399b9
+    InstallerUrl: https://github.com/ValeryMatsiukevich/TrimaxionAgent/releases/download/v3.1.0/Trimaxion-Agent-Setup.exe
+    InstallerSha256: 4382346f6c8508e84b03938578a765bbf1e5ad1bbee0f4e86b51d473824c53a1
 ManifestType: installer
 ManifestVersion: 1.6.0
