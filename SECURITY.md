@@ -1,11 +1,11 @@
 # Безопасность и проверка файлов / Security & verification
 
-Текущая сборка (Release `v3.0.0`):
+Текущая сборка (Release `v3.1.0`):
 
 | Файл | Размер | SHA-256 |
 |---|---|---|
-| `Trimaxion-Agent-Setup-3.0.0.exe` | 102046 КБ | `8538f08abce443dc6909cdca97614d748a1fb7825329dd55708f0e37f40399b9` |
-| `Trimaxion-Agent-3.0.0-portable.zip` | 141681 КБ | `89a5605ce4e1099594a579d1061969d066a64c98936f1d82da611a9166d10c19` |
+| `Trimaxion-Agent-Setup.exe` | 102046 КБ | `4382346f6c8508e84b03938578a765bbf1e5ad1bbee0f4e86b51d473824c53a1` |
+| `Trimaxion-Agent-portable.zip` | 141681 КБ | `3cf084892609fcd308d446c59c16a775e490cd3c12f9852440c39b4263f150ff` |
 | `trimaxion-checker.zip` | 6 КБ | `9806d5bb120181fcab7c8ea7f5a9f707a82363bddf225ec0634c993b31ca5cf1` |
 
 ## Как проверить (Windows)
@@ -13,7 +13,8 @@
 PowerShell:
 
 ```powershell
-Get-FileHash .\Trimaxion-Agent-Setup-3.0.0.exe -Algorithm SHA256
+Get-FileHash .\Trimaxion-Agent-Setup.exe -Algorithm SHA256
+Get-FileHash .\Trimaxion-Agent-portable.zip -Algorithm SHA256
 Get-FileHash .\trimaxion-checker.zip -Algorithm SHA256
 ```
 
@@ -38,7 +39,7 @@ Get-FileHash .\trimaxion-checker.zip -Algorithm SHA256
 
 ## Портативная версия
 
-`Trimaxion-Agent-3.0.0-portable.zip` — та же программа без установщика: распакуйте в любую
+`Trimaxion-Agent-portable.zip` — та же программа без установщика: распакуйте в любую
 папку и запустите `TrimaxionAgent.exe`. При первом запуске рядом создаётся `.env` только
 с двумя ключами BingX. Хэш архива — в таблице выше.
 
