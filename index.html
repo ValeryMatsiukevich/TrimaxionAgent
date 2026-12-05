@@ -412,12 +412,13 @@
   // (домен из панели 01.12 не резолвится), рабочая форма bingx.com/invite/<код> (302→200).
   var REFERRAL_URL = 'https://bingx.com/invite/6SVLS6';
   document.getElementById('refLink').href = REFERRAL_URL;
-  // Скачивание: публичный репо ValeryMatsiukevich/TrimaxionAgent, Release v3.0.0.
+  // Скачивание: публичный репо ValeryMatsiukevich/TrimaxionAgent, Release v3.1.0.
+  // Имена ассетов БЕЗ версии — ссылки latest/download не ломаются при 3.2.0.
   // Имена ассетов менять нельзя — ссылки «всегда последняя версия» завязаны на них.
   var CHECKER_ZIP_URL = 'https://github.com/ValeryMatsiukevich/TrimaxionAgent/releases/latest/download/trimaxion-checker.zip';
-  var SETUP_URL = 'https://github.com/ValeryMatsiukevich/TrimaxionAgent/releases/latest/download/Trimaxion-Agent-Setup-3.0.0.exe';
+  var SETUP_URL = 'https://github.com/ValeryMatsiukevich/TrimaxionAgent/releases/latest/download/Trimaxion-Agent-Setup.exe';
   // Портативный zip: неподписанный Setup чаще ловит SmartScreen, «распаковал и запустил» — мягче.
-  var PORTABLE_URL = 'https://github.com/ValeryMatsiukevich/TrimaxionAgent/releases/latest/download/Trimaxion-Agent-3.0.0-portable.zip';
+  var PORTABLE_URL = 'https://github.com/ValeryMatsiukevich/TrimaxionAgent/releases/latest/download/Trimaxion-Agent-portable.zip';
   var dlC = document.getElementById('dlChecker');
   var dlS = document.getElementById('dlSetup');
   var dlP = document.getElementById('dlPortable');
