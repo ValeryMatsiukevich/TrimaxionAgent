@@ -13,8 +13,8 @@ Windows-ПК под вашими собственными API-ключами (б
 | Файл | Что это |
 |---|---|
 | `index.html` | лендинг (GitHub Pages) |
-| Releases → `Trimaxion-Agent-Setup-3.0.0.exe` | установщик для Windows 10/11 (x64) |
-| Releases → `Trimaxion-Agent-3.0.0-portable.zip` | портативная версия: распаковать в любую папку и запустить `TrimaxionAgent.exe` |
+| Releases → `Trimaxion-Agent-Setup.exe` | установщик для Windows 10/11 (x64) |
+| Releases → `Trimaxion-Agent-portable.zip` | портативная версия: распаковать в любую папку и запустить `TrimaxionAgent.exe` |
 | Releases → `trimaxion-checker.zip` | проверялка ключей: `.bat` + открытый `uid.ps1` |
 | Releases → `license.bin` | зашифрованный список UID активированных сборок |
 | Releases → `results.json` | живые результаты книги (обновляются ежедневно) |
@@ -44,5 +44,5 @@ Windows-ПК под вашими собственными API-ключами (б
 ## Ссылки
 
 - Лендинг: https://valerymatsiukevich.github.io/TrimaxionAgent/
-- Релиз: https://github.com/ValeryMatsiukevich/TrimaxionAgent/releases/tag/v3.0.0
+- Релиз: https://github.com/ValeryMatsiukevich/TrimaxionAgent/releases/tag/v3.1.0
 - Связь: чат техподдержки https://t.me/TrimaxionAgentChat · автор https://t.me/Azvm9999
