@@ -207,8 +207,10 @@
   .numCell .num { font-family: var(--font-mono); font-size: 24px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
   .numCell .num.warm { color: var(--warn); }
   .numCell .numLabel { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
-  /* Седьмая ячейка (Шарп) — широкая полоса на всю сетку: 6 метрик + коэффициент без дыр */
+  /* Седьмая ячейка (профит-фактор + Шарп) — широкая полоса на всю сетку: 6 метрик + пара без дыр */
   .numCell:last-child:nth-child(7) { grid-column: 1 / -1; border-right: 0; }
+  .numCell .numPair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  @media (max-width: 680px) { .numCell .numPair { grid-template-columns: 1fr; gap: 14px; } }
   @media (max-width: 680px) {
     .numGrid { grid-template-columns: 1fr 1fr; }
     .numCell:nth-child(3n) { border-right: 1px solid var(--border); }
@@ -450,7 +452,18 @@
       <div class="numCell"><div class="num">24/7</div><div class="numLabel" data-i18n="n2">агент сканирует рынок и ведёт позиции, пока включён ПК</div></div>
       <div class="numCell"><div class="num">170+</div><div class="numLabel" data-i18n="n4">пар сканируются круглосуточно, вход по готовому сигналу</div></div>
       <div class="numCell"><div class="num">$100+</div><div class="numLabel" data-i18n="n6">минимальный депозит, ниже — полы биржи режут размер сделок</div></div>
-      <div class="numCell"><div class="num" id="sharpe">—</div><div class="numLabel" data-i18n="n8">коэффициент Шарпа по дневным доходностям того же прогона (без безрисковой ставки)</div></div>
+      <div class="numCell numCell--pair">
+        <div class="numPair">
+          <div>
+            <div class="num" id="pf">1.25</div>
+            <div class="numLabel" data-i18n="n9">профит-фактор: сумма прибылей / сумма убытков за приборный прогон (2 351 сделка)</div>
+          </div>
+          <div>
+            <div class="num" id="sharpe">3.8</div>
+            <div class="numLabel" data-i18n="n8">коэффициент Шарпа по дневным доходностям того же прогона (без безрисковой ставки)</div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -586,6 +599,7 @@
       numNote: 'Technical metrics of the run: a simulation over the 2026 history plus the live book. Simulations and historical tests do not guarantee future results.',
       n1: 'maximum peak-to-trough drawdown over the whole run (simulation + live book)',
       n8: 'Sharpe ratio on the daily returns of the same run (risk-free rate zero)',
+      n9: 'profit factor: gross profit / gross loss over the instrument run (2,351 trades)',
       n7: 'days of a continuous test of one configuration, no history rewriting',
       n2: 'the agent scans the market and manages positions while your PC is on',
       n3: 'one configuration running continuously, no history rewriting',
@@ -813,6 +827,8 @@
     if (ddEl) ddEl.textContent = '−' + (Math.abs(maxDd) * 100).toFixed(0) + '%';
     var daysEl = document.getElementById('testDays');
     if (daysEl) daysEl.textContent = fmtNum(days);
+    // PF 1.25 — из trades-b26.jsonl (2351 сделка): Σ pnlUsdt>0 / |Σ pnlUsdt<0|.
+    // Это приборный слой за 305 дней; живая книга за 30 дней даёт 1.77 — не смешивать окна.
     // Шарп по дневным доходностям того же ряда (rf = 0, ×√365). Дубли дня в CURVE
     // (два апдейта за сутки) схлопываем в последнюю точку, пропуски дней (нет сделок)
     // заполняем последним известным значением — такой день даёт доходность 0, как в Обзоре.
