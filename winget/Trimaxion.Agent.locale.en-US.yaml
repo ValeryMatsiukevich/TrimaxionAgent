@@ -1,5 +1,5 @@
 PackageIdentifier: Trimaxion.Agent
-PackageVersion: 3.4.0
+PackageVersion: 3.5.0
 PackageLocale: en-US
 Publisher: Valery Matsiukevich
 PublisherUrl: https://github.com/ValeryMatsiukevich
@@ -20,6 +20,6 @@ Tags:
   - bingx
   - futures
   - bot
-ReleaseNotesUrl: https://github.com/ValeryMatsiukevich/TrimaxionAgent/releases/tag/v3.4.0
+ReleaseNotesUrl: https://github.com/ValeryMatsiukevich/TrimaxionAgent/releases/tag/v3.5.0
 ManifestType: defaultLocale
 ManifestVersion: 1.6.0
