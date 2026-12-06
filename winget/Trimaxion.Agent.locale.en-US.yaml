@@ -1,0 +1,25 @@
+PackageIdentifier: Trimaxion.Agent
+PackageVersion: 3.4.0
+PackageLocale: en-US
+Publisher: Valery Matsiukevich
+PublisherUrl: https://github.com/ValeryMatsiukevich
+PublisherSupportUrl: https://t.me/TrimaxionAgentChat
+PackageName: Trimaxion Agent
+PackageUrl: https://valerymatsiukevich.github.io/TrimaxionAgent/
+License: Freeware
+LicenseUrl: https://github.com/ValeryMatsiukevich/TrimaxionAgent/blob/main/README.md
+ShortDescription: Local Windows trading agent for BingX futures, running on your own API keys (no withdrawal rights).
+Description: >-
+  Trimaxion Agent is an independent third-party Windows tool for BingX futures.
+  It runs locally on your PC under your own API key (read + futures trading, withdrawal disabled).
+  Stops and take-profits are placed as exchange orders; activation via an encrypted UID license
+  file distributed with the release. Not affiliated with BingX. Trading with leverage involves risk.
+Moniker: trimaxion
+Tags:
+  - trading
+  - bingx
+  - futures
+  - bot
+ReleaseNotesUrl: https://github.com/ValeryMatsiukevich/TrimaxionAgent/releases/tag/v3.4.0
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0
