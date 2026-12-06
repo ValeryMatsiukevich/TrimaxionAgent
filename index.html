@@ -207,6 +207,8 @@
   .numCell .num { font-family: var(--font-mono); font-size: 24px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
   .numCell .num.warm { color: var(--warn); }
   .numCell .numLabel { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+  /* Седьмая ячейка (Шарп) — широкая полоса на всю сетку: 6 метрик + коэффициент без дыр */
+  .numCell:last-child:nth-child(7) { grid-column: 1 / -1; border-right: 0; }
   @media (max-width: 680px) {
     .numGrid { grid-template-columns: 1fr 1fr; }
     .numCell:nth-child(3n) { border-right: 1px solid var(--border); }
@@ -448,6 +450,7 @@
       <div class="numCell"><div class="num">24/7</div><div class="numLabel" data-i18n="n2">агент сканирует рынок и ведёт позиции, пока включён ПК</div></div>
       <div class="numCell"><div class="num">170+</div><div class="numLabel" data-i18n="n4">пар сканируются круглосуточно, вход по готовому сигналу</div></div>
       <div class="numCell"><div class="num">$100+</div><div class="numLabel" data-i18n="n6">минимальный депозит, ниже — полы биржи режут размер сделок</div></div>
+      <div class="numCell"><div class="num" id="sharpe">—</div><div class="numLabel" data-i18n="n8">коэффициент Шарпа по дневным доходностям того же прогона (без безрисковой ставки)</div></div>
     </div>
   </section>
 
@@ -582,6 +585,7 @@
       numTitle: 'Honest numbers',
       numNote: 'Technical metrics of the run: a simulation over the 2026 history plus the live book. Simulations and historical tests do not guarantee future results.',
       n1: 'maximum peak-to-trough drawdown over the whole run (simulation + live book)',
+      n8: 'Sharpe ratio on the daily returns of the same run (risk-free rate zero)',
       n7: 'days of a continuous test of one configuration, no history rewriting',
       n2: 'the agent scans the market and manages positions while your PC is on',
       n3: 'one configuration running continuously, no history rewriting',
@@ -809,6 +813,29 @@
     if (ddEl) ddEl.textContent = '−' + (Math.abs(maxDd) * 100).toFixed(0) + '%';
     var daysEl = document.getElementById('testDays');
     if (daysEl) daysEl.textContent = fmtNum(days);
+    // Шарп по дневным доходностям того же ряда (rf = 0, ×√365). Дубли дня в CURVE
+    // (два апдейта за сутки) схлопываем в последнюю точку, пропуски дней (нет сделок)
+    // заполняем последним известным значением — такой день даёт доходность 0, как в Обзоре.
+    var byDay = {};
+    for (var q = 0; q < raw.length; q++) byDay[Math.floor(raw[q][0] / 86400000)] = raw[q][1];
+    var dkeys = Object.keys(byDay).map(Number).sort(function (a, b) { return a - b; });
+    var filled = [], lastV = byDay[dkeys[0]];
+    for (var dk = dkeys[0]; dk <= dkeys[dkeys.length - 1]; dk++) {
+      if (byDay[dk] != null) lastV = byDay[dk];
+      filled.push(lastV);
+    }
+    var rets = [];
+    for (var j = 1; j < filled.length; j++) {
+      if (filled[j - 1] > 0) rets.push(filled[j] / filled[j - 1] - 1);
+    }
+    var mu = 0, z;
+    for (z = 0; z < rets.length; z++) mu += rets[z];
+    mu = rets.length ? mu / rets.length : 0;
+    var vr = 0;
+    for (z = 0; z < rets.length; z++) vr += (rets[z] - mu) * (rets[z] - mu);
+    var sd = rets.length > 1 ? Math.sqrt(vr / (rets.length - 1)) : 0;
+    var shEl = document.getElementById('sharpe');
+    if (shEl) shEl.textContent = sd > 0 ? (mu / sd * Math.sqrt(365)).toFixed(1) : '—';
   }
   renderCurve();
 
