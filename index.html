@@ -1,0 +1,923 @@
+<!doctype html>
+<!--
+  Лендинг раздачи Trimaxion Agent (бесплатно за регистрацию по реферальной ссылке).
+  Самодостаточный файл: без сборки, без внешних ассетов, хостинг — любая статика.
+  Дизайн: «терминал как бренд» (design-skill, redesign 05.12.2026) — асимметричный
+  герой с кривой симуляции, моно-цифры, интро с корабликом и молниями (дух splash).
+
+  ⚠ ПЕРЕД ПУБЛИКАЦИЕЙ ПРОВЕРИТЬ ВРУЧНУЮ:
+  1. REFERRAL_URL — сверить с панелью BingX («Управление реферальным кодом», код 6SVLS6).
+  2. Числа «Честных цифр» и кривая — приборный прогон b26 от 20.11; обновить после нового замера.
+  Публикация — только по слову владельца (внешнее действие).
+-->
+<html lang="ru" data-zcode-design>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Trimaxion Agent — бесплатный торговый агент для BingX</title>
+<meta name="description" content="Автоматический торговый агент для фьючерсов BingX. Работает локально на твоём ПК, ключи только твои. Бесплатно при регистрации по реферальной ссылке." />
+<style>
+  :root {
+    /* Тюнинг-ручки дизайна (design-skill: values as custom properties) */
+    --accent: #60a5fa;
+    --accent-hover: #93c5fd;
+    --ok: #22c55e;
+    --ok-soft: #34d399;
+    --warn: #fbbf24;
+    --danger: #ef4444;
+    --page: #0b0f17;
+    --panel: #111827;
+    --raised: #1a2233;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --text: rgba(255, 255, 255, 0.92);
+    --muted: rgba(255, 255, 255, 0.62);
+    --faint: rgba(255, 255, 255, 0.42);
+    --font-display: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --radius: 12px;
+    --maxw: 1320px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--text);
+    font-family: var(--font-display);
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+  /* Штормовой фон: канвас с молниями на весь экран, разряды редкие (как на заставке) */
+  #storm {
+    position: fixed; inset: 0; z-index: 95; pointer-events: none;
+    opacity: 0.85;
+  }
+  .wrap { position: relative; z-index: 1; max-width: var(--maxw); margin: 0 auto; padding: 20px 18px 72px; }
+  :focus-visible { outline: 2px solid var(--accent-hover); outline-offset: 2px; }
+
+  /* ── Интро: кораблик залетает, молнии бьют, потом всё это оседает в шапку ── */
+  #intro {
+    position: fixed; inset: 0; z-index: 90; background: var(--page);
+    display: flex; align-items: center; justify-content: center;
+    animation: introFade 0.5s ease 1.15s forwards;
+  }
+  #intro.gone { display: none; }
+  #introShip { width: 150px; animation: shipIn 1.3s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+  @keyframes shipIn {
+    0% { transform: translate(-46vw, 18vh) rotate(-14deg) scale(0.5); opacity: 0; }
+    45% { transform: translate(-8vw, -2vh) rotate(-4deg) scale(1.05); opacity: 1; }
+    100% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+  }
+  @keyframes introFade { to { opacity: 0; visibility: hidden; } }
+  #introSkip {
+    position: absolute; right: 16px; bottom: 14px;
+    background: transparent; border: 1px solid var(--border-strong); border-radius: 999px;
+    color: var(--muted); font-size: 12px; padding: 5px 14px; cursor: pointer; font-family: inherit;
+  }
+  #introSkip:hover { color: var(--text); }
+  /* Кораблик у заголовка: летает туда-сюда (как интро) и вздрагивает от разряда.
+     Полёт — на обёртке: jolt анимирует transform картинки и не спорит с траекторией. */
+  .shipDockFly { display: inline-block; margin-bottom: 14px; animation: dockFly 9s ease-in-out infinite; will-change: transform; }
+  @keyframes dockFly {
+    0%   { transform: translate(0, 0) rotate(-3deg); }
+    18%  { transform: translate(26px, -7px) rotate(2deg); }
+    38%  { transform: translate(58px, 2px) rotate(-2deg); }
+    55%  { transform: translate(88px, -5px) rotate(3deg); }
+    72%  { transform: translate(46px, 6px) rotate(-1deg); }
+    100% { transform: translate(0, 0) rotate(-3deg); }
+  }
+  .shipDock { width: 58px; height: 58px; border-radius: 14px; object-fit: contain; display: block; }
+  .shipDock.jolt { animation: jolt 0.28s ease; }
+  @keyframes jolt {
+    0% { transform: translate(0, 0) rotate(0); filter: brightness(1); }
+    30% { transform: translate(2px, -3px) rotate(-5deg); filter: brightness(1.6) drop-shadow(0 0 14px rgba(96, 165, 250, 0.7)); }
+    100% { transform: translate(0, 0) rotate(0); filter: brightness(1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #intro, #storm { display: none !important; }
+    .shipDock.jolt { animation: none; }
+    .shipDockFly { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* ── Шапка ── */
+  .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; font-size: 15px; letter-spacing: 0.2px; }
+  .brandIcon { width: 26px; height: 26px; border-radius: 7px; object-fit: contain; }
+  .langToggle { display: inline-flex; border: 1px solid var(--border-strong); border-radius: 999px; overflow: hidden; }
+  .langToggle button {
+    appearance: none; border: 0; background: transparent; color: var(--muted);
+    padding: 6px 14px; font-size: 13px; cursor: pointer; font-family: inherit;
+  }
+  .langToggle button[aria-pressed="true"] { background: rgba(96, 165, 250, 0.14); color: var(--text); }
+
+  /* ── Летающая навигация ── */
+  .flyNav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    display: flex; justify-content: center; gap: 2px;
+    padding: 7px 10px; background: rgba(11, 15, 23, 0.9); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    transform: translateY(-110%); transition: transform 200ms ease;
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .flyNav::-webkit-scrollbar { display: none; }
+  .flyNav.flyNavVisible { transform: translateY(0); }
+  .flyNav a {
+    color: var(--muted); text-decoration: none; font-size: 12px; font-family: var(--font-mono);
+    padding: 5px 11px; border-radius: 999px; white-space: nowrap;
+  }
+  .flyNav a:hover { color: var(--text); background: rgba(255, 255, 255, 0.06); }
+  .flyNav a.flyActive { color: var(--accent); background: rgba(96, 165, 250, 0.12); }
+
+  /* ── Герой: асимметрия, кривая справа на десктопе ── */
+  .hero { display: grid; grid-template-columns: 1fr; gap: 26px; align-items: center; margin-top: 8px; }
+  h1 { font-size: clamp(27px, 4.6vw, 40px); line-height: 1.14; margin: 0 0 14px; letter-spacing: -0.02em; font-weight: 800; }
+  h1 .accent { color: var(--accent); }
+  .lead { font-size: 15px; color: var(--muted); margin: 0 0 14px; max-width: 46ch; }
+  .heroChips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; max-width: 50ch; }
+  .heroChips span { font-size: 12px; color: var(--text); background: rgba(96,165,250,.10); border: 1px solid rgba(96,165,250,.28); border-radius: 999px; padding: 4px 10px; }
+  .ctaRow { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+  .btn {
+    display: inline-block; padding: 12px 22px; border-radius: 10px; text-decoration: none;
+    font-weight: 600; font-size: 15px; transition: transform 90ms ease, background 120ms ease;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btnPrimary { background: var(--accent); color: #0b0f17; }
+  .btnPrimary:hover { background: var(--accent-hover); }
+  .btnGhost { border: 1px solid var(--border-strong); color: var(--text); }
+  .btnGhost:hover { background: rgba(255, 255, 255, 0.05); }
+  .dlBtn { display: inline-flex; align-items: center; gap: 9px; }
+  .dlRows { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; align-items: flex-start; }
+  .dlRow { display: flex; gap: 10px; flex-wrap: wrap; }
+  .dlIco { width: 17px; height: 17px; flex: 0 0 auto; }
+  .micro { font-size: 12px; color: var(--faint); }
+  .alignNote { font-size: 13px; line-height: 1.5; color: var(--muted); margin: 12px 0 0; max-width: 460px; padding: 9px 12px; border-left: 2px solid rgba(52, 211, 153, .55); background: rgba(52, 211, 153, .06); border-radius: 0 8px 8px 0; }
+  .heroCurve {
+    background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 14px 14px 8px;
+  }
+  .heroCurveCap {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+    font-family: var(--font-mono); font-size: 11px; color: var(--faint); margin-bottom: 6px;
+  }
+  .heroCurveCap b { color: var(--ok); font-size: 15px; }
+  .curveHolder svg { width: 100%; height: auto; display: block; }
+  .curveHolder text { font-family: var(--font-mono); font-size: 11px; fill: var(--faint); }
+  .curveHolder .curveLine { fill: none; stroke: var(--text); stroke-width: 1.6; }
+  .curveHolder .investLine { stroke: var(--faint); stroke-dasharray: 4 4; }
+  .curveHolder .endLabel { fill: var(--ok); font-size: 13px; font-weight: 700; }
+
+  /* ── Секции в духе лога терминала: моно-индекс + линия ── */
+  section { margin-top: 58px; scroll-margin-top: 58px; }
+  .secHead {
+    display: flex; align-items: baseline; gap: 12px;
+    border-top: 1px solid var(--border); padding-top: 16px; margin-bottom: 16px;
+  }
+  .secIdx { font-family: var(--font-mono); font-size: 12px; color: var(--faint); }
+  h2 { font-size: 20px; margin: 0; letter-spacing: -0.01em; }
+
+  /* Шаги воронки: строки лога запуска, не карточки */
+  ol.steps { margin: 0; padding: 0; list-style: none; font-size: 14px; }
+  ol.steps li {
+    display: grid; grid-template-columns: 34px 1fr; gap: 12px;
+    padding: 12px 2px; border-bottom: 1px solid var(--border);
+  }
+  ol.steps li:last-child { border-bottom: 0; }
+  ol.steps .idx { font-family: var(--font-mono); color: var(--accent); font-size: 13px; padding-top: 1px; }
+  ol.steps b { display: block; margin-bottom: 2px; font-size: 14px; }
+  ol.steps div { color: var(--muted); }
+
+  /* Что внутри: две колонки hairline-строк, без карточек */
+  .featGrid { display: grid; grid-template-columns: 1fr; }
+  .featRow {
+    display: grid; grid-template-columns: 16px 1fr; gap: 12px;
+    padding: 11px 2px; border-bottom: 1px solid var(--border); font-size: 14px;
+  }
+  .featRow:last-child { border-bottom: 0; }
+  .featRow .tick { color: var(--ok-soft); font-family: var(--font-mono); }
+  .featRow b { font-weight: 600; }
+  .featRow div { color: var(--muted); margin-top: 1px; }
+
+  /* Честные цифры: крупные моно-числа, разделённые линиями сетки */
+  .numGrid { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .numCell { padding: 16px 16px 12px; border-right: 1px solid var(--border); border-top: 1px solid var(--border); margin-top: -1px; }
+  .numCell:nth-child(3n) { border-right: 0; }
+  .numCell:nth-child(-n + 3) { border-top: 0; }
+  .numCell .num { font-family: var(--font-mono); font-size: 24px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  .numCell .num.warm { color: var(--warn); }
+  .numCell .numLabel { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+  @media (max-width: 680px) {
+    .numGrid { grid-template-columns: 1fr 1fr; }
+    .numCell:nth-child(3n) { border-right: 1px solid var(--border); }
+    .numCell:nth-child(2n) { border-right: 0; }
+    .numCell:nth-child(-n + 3) { border-top: 1px solid var(--border); }
+    .numCell:nth-child(-n + 2) { border-top: 0; }
+    /* 8 пунктов навигации должны влезать в 390px без прокрутки */
+    .flyNav a { padding: 5px 7px; font-size: 11px; }
+    .flyNav { gap: 0; }
+  }
+
+  /* Экраны программы: снимки в рамках, подпись под кадром */
+  .shotGrid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+  .shot { margin: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--panel); }
+  .shot a { display: block; line-height: 0; }
+  .shot img { display: block; width: 100%; height: auto; }
+  /* Снимки интерфейса существуют на двух языках — показываем кадр текущего языка. */
+  html[lang="en"] .shotRu, html:not([lang="en"]) .shotEn { display: none !important; }
+  .shot figcaption { padding: 12px 14px 14px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+  .shot figcaption b { display: block; margin-bottom: 3px; font-size: 14.5px; font-weight: 600; color: var(--text); }
+  .shot figcaption span { display: block; }
+
+  details { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 11px 16px; margin-bottom: 8px; }
+  summary { cursor: pointer; font-weight: 600; font-size: 14px; }
+  details p { color: var(--muted); font-size: 14px; margin: 9px 0 2px; }
+
+  .riskBox { border: 1px solid rgba(239, 68, 68, 0.3); background: rgba(239, 68, 68, 0.06); border-radius: var(--radius); padding: 16px 18px; }
+  .riskBox h2 { color: var(--danger); }
+  .riskBox p { color: var(--muted); font-size: 14px; margin: 0; }
+  footer { margin-top: 56px; border-top: 1px solid var(--border); padding-top: 16px; color: var(--faint); font-size: 12px; }
+  a { color: var(--accent); }
+  code.kbd { background: var(--raised); border: 1px solid var(--border-strong); border-radius: 6px; padding: 1px 7px; font-size: 12px; font-family: var(--font-mono); }
+
+  /* Десктоп: герой в две колонки, фичи в две */
+  @media (min-width: 980px) {
+    .hero { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px; }
+    .featGrid { grid-template-columns: 1fr 1fr; column-gap: 36px; }
+    .shotGrid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<canvas id="storm" aria-hidden="true"></canvas>
+
+<!-- Интро: кораблик + молнии (дух заставки). Пропускается кнопкой и на prefers-reduced-motion. -->
+<div id="intro" role="presentation">
+  <img id="introShip" src="./trimaxion.png" alt="" width="150" height="150" />
+  <button type="button" id="introSkip" data-i18n="skip">Пропустить</button>
+</div>
+
+<div class="wrap">
+  <div class="topbar">
+    <span class="brand"><img class="brandIcon" src="./trimaxion.png" alt="Логотип Trimaxion" width="26" height="26" /><span data-i18n="brand">Trimaxion Agent</span></span>
+    <div class="langToggle" role="group" aria-label="Language">
+      <button type="button" id="langRu" aria-pressed="true">RU</button>
+      <button type="button" id="langEn" aria-pressed="false">EN</button>
+    </div>
+  </div>
+
+  <nav class="flyNav" id="flyNav" aria-label="Разделы">
+    <a href="#how" data-i18n="navHow">Как работает</a>
+    <a href="#what" data-i18n="navWhat">Что внутри</a>
+    <a href="#manual" data-i18n="navManual">Руками</a>
+    <a href="#screens" data-i18n="navScreens">Экраны</a>
+    <a href="#num" data-i18n="navNum">Цифры</a>
+    <a href="#req" data-i18n="navReq">Требования</a>
+    <a href="#safe" data-i18n="navSafe">Безопасность</a>
+    <a href="#faq" data-i18n="navFaq">FAQ</a>
+    <a href="#risk" data-i18n="navRisk">Риски</a>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <span class="shipDockFly"><img class="shipDock" src="./trimaxion.png" alt="" width="58" height="58" /></span>
+      <h1 data-i18n="h1">Торговый агент для BingX.<br /><span class="accent">Бесплатно</span> — взамен одной регистрации</h1>
+      <p class="lead" data-i18n="lead">
+        Автоматический бот торгует фьючерсы на твоём собственном счёте BingX — локально на твоём ПК,
+        под твоими ключами API. Тебе ничего платить не нужно: биржа платит мне комиссию с оборота,
+        твой тариф не меняется.
+      </p>
+      <div class="heroChips">
+        <span data-i18n="chip1">Риск 1–2% счёта на сделку</span>
+        <span data-i18n="chip2">Стоп и тейк — ордерами на бирже</span>
+        <span data-i18n="chip3">Ключ без права вывода</span>
+      </div>
+      <div class="ctaRow">
+        <a id="refLink" class="btn btnPrimary" href="#" rel="nofollow noopener" data-i18n="cta">Зарегистрироваться по ссылке</a>
+        <a class="btn btnGhost" href="#how" data-i18n="cta2">Как это работает</a>
+      </div>
+      <p class="micro" data-i18n="microUnderCta">
+        Регистрация по ссылке — единственное условие. Код приглашения можно ввести и вручную.
+      </p>
+      <p class="alignNote" data-i18n="alignedNote">
+        Мне платит биржа — 10% от ваших торговых комиссий, а не доля прибыли и не сбор с убытков.
+        Поэтому мой интерес простой: чтобы счёт жил долго и в плюсе — убыточный счёт закрывают,
+        и комиссий с него больше нет.
+      </p>
+    </div>
+    <div class="heroCurve" id="curve">
+      <div class="heroCurveCap">
+        <span data-i18n="curveCap">симуляция 2026 + живая книга · доходность от старта, %</span>
+      </div>
+      <div id="curveSvg" class="curveHolder" role="img" data-i18n-aria="curveAria" aria-label="Кривая доходности 2026: симуляция и живая книга, проценты от старта"></div>
+      <p class="micro" data-i18n="curveNote" style="margin:6px 2px 4px">
+        До 20.11 — приборный прогон текущей конфигурации на истории года (СИМУЛЯЦИЯ, не живая
+        торговля), дальше — живые результаты книги (обновляются ежедневно).
+        Не обещание доходности.
+      </p>
+    </div>
+  </header>
+
+  <section id="how" aria-labelledby="h2how">
+    <div class="secHead"><span class="secIdx">01 /</span><h2 id="h2how" data-i18n="howTitle">Как это работает</h2></div>
+    <ol class="steps">
+      <li><span class="idx">01→</span><div><b data-i18n="s1t">Регистрация на BingX</b><span data-i18n="s1d">По ссылке выше (или код вручную) — без этого бесплатной сборки нет.</span></div></li>
+      <li><span class="idx">02→</span><div><b data-i18n="s2t">Депозит и API-ключ</b><span data-i18n="s2d">Ключ с правами «чтение + фьючерсы», право вывода — выключить. Ключи остаются у тебя.</span></div></li>
+      <li><span class="idx">03→</span><div><b data-i18n="s3t">Скачивание и активация</b><span data-i18n="s3d">Ссылки ниже: проверялка (покажет твой UID) и дистрибутив. Пришли UID в чат техподдержки — он попадает в зашифрованный файл лицензии в релизе на GitHub, и программа при запуске сверяется с ним сама и включает торговлю. Сам Telegram для работы не нужен.</span></div></li>
+      <li><span class="idx">04→</span><div><b data-i18n="s4t">Запуск</b><span data-i18n="s4d">Вставил ключи → нажал старт. Агент сам греет историю, ставит стопы и тейки на бирже, ведёт корзину.</span></div></li>
+    </ol>
+    <div class="dlRows">
+      <div class="dlRow">
+        <a id="dlChecker" class="btn btnGhost dlBtn" href="#">
+          <svg class="dlIco" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 1h9l3 3v11H2Zm1.4 1.4v11.2h9.2V5.6H10.4V2.4Z" fill="currentColor" fill-rule="evenodd"/><path d="M4.6 8.2h6.8v1.2H4.6Zm0 2.4h6.8v1.2H4.6Z" fill="currentColor" opacity="0.75"/></svg>
+          <span data-i18n="dlChecker">Скачать проверялку для Windows (zip: батник + открытый скрипт)</span>
+        </a>
+      </div>
+      <div class="dlRow">
+        <a id="dlSetup" class="btn btnGhost dlBtn" href="#">
+          <svg class="dlIco" viewBox="0 0 16 16" aria-hidden="true"><g fill="#60a5fa"><rect x="0.5" y="0.5" width="6.6" height="6.6" rx="1"/><rect x="8.9" y="0.5" width="6.6" height="6.6" rx="1"/><rect x="0.5" y="8.9" width="6.6" height="6.6" rx="1"/><rect x="8.9" y="8.9" width="6.6" height="6.6" rx="1"/></g></svg>
+          <span data-i18n="dlSetup">Скачать дистрибутив для Windows (Setup)</span>
+        </a>
+        <a id="dlPortable" class="btn btnGhost dlBtn" href="#">
+          <svg class="dlIco" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6.2 8 1l6 5.2V15H2Z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M6.4 8.6h3.2v3.2H6.4z" fill="currentColor" opacity="0.75"/></svg>
+          <span data-i18n="dlPortable">Портативная версия (zip, без установки)</span>
+        </a>
+      </div>
+    </div>
+    <p class="micro" data-i18n="dlTrust" style="margin:10px 0 0">
+      Перед запуском сверьте SHA-256 одной строкой в PowerShell и откройте отчёт VirusTotal по хэшу —
+      все хэши и ссылки в <a href="https://github.com/ValeryMatsiukevich/TrimaxionAgent/blob/main/SECURITY.md" style="color:var(--accent)">SECURITY.md</a>.
+    </p>
+  </section>
+
+  <section id="what" aria-labelledby="h2what">
+    <div class="secHead"><span class="secIdx">02 /</span><h2 id="h2what" data-i18n="whatTitle">Что внутри</h2></div>
+    <div class="featGrid">
+      <div class="featRow"><span class="tick">✓</span><div><b data-i18n="f1t">Локально, не «в облаке»</b><div data-i18n="f1d">Программа работает на твоём Windows-ПК. Серверов посередине нет: ключи никуда не отправляются, кроме API самой биржи.</div></div></div>
+      <div class="featRow"><span class="tick">✓</span><div><b data-i18n="f2t">Стопы и тейки на бирже</b><div data-i18n="f2d">SL/TP выставляются ордерами на BingX — срабатывают, даже если закрыл программу.</div></div></div>
+      <div class="featRow"><span class="tick">✓</span><div><b data-i18n="f3t">Своя корзина тейков</b><div data-i18n="f3d">Когда суммарная плавающая прибыль открытых позиций доходит до порога — корзина закрывается целиком.</div></div></div>
+      <div class="featRow"><span class="tick">✓</span><div><b data-i18n="f4t">Мелкие тейки, высокий винрейт</b><div data-i18n="f4d">Короткий тейк-профит и жёсткий стоп — много маленьких плюсов вместо редких больших.</div></div></div>
+      <div class="featRow"><span class="tick">✓</span><div><b data-i18n="f5t">Ключ без права вывода</b><div data-i18n="f5d">Деньги остаются на твоём счёте. Ключ физически не умеет выводить — только торговать.</div></div></div>
+      <div class="featRow"><span class="tick">✓</span><div><b data-i18n="f6t">Один хозяин счёта</b><div data-i18n="f6d">Агент держит «аренду» на книгу ордеров: никаких двойных выставлений и конфликтов, один процесс — один писатель.</div></div></div>
+    </div>
+  </section>
+
+  <section id="manual" aria-labelledby="h2manual">
+    <div class="secHead"><span class="secIdx">03 /</span><h2 id="h2manual" data-i18n="manTitle">Робот не обязателен: можно торговать руками</h2></div>
+    <p class="micro" data-i18n="manIntro" style="margin:-8px 0 14px">
+      Это не «одна кнопка». Тот же интерфейс работает как обычный терминал: график, каналы,
+      калькулятор размера, постановка стопа и тейка. Робота можно не включать вообще — или включать
+      только тогда, когда удобно, и торговать рядом руками.
+    </p>
+    <ol class="steps">
+      <li><span class="idx">01→</span><div><b data-i18n="man1t">Ручная сделка в два клика</b><span data-i18n="man1d">Вкладка «Графики»: BUY / SELL, а маржа, плечо, номинал и риск считаются ДО отправки — видно, сколько денег уйдёт со счёта и где будет стоп. SL и TP уходят на биржу тем же нажатием, а не «потом руками».</span></div></li>
+      <li><span class="idx">02→</span><div><b data-i18n="man2t">Руки и робот не мешают друг другу</b><span data-i18n="man2d">Ручную позицию контур не закрывает, не переносит и не трогает её уровни: она помечена «ручная» и стоит в общем списке рядом со столами. Закрытие и уровни — только ваше решение.</span></div></li>
+      <li><span class="idx">03→</span><div><b data-i18n="man3t">Можно вообще без робота</b><span data-i18n="man3d">Не армить столы и не запускать сканер: остаётся терминал — графики, каналы, метки пробоев, калькулятор размера и постановка стопа/тейка ордерами на бирже. Ключ тот же, счёт тот же.</span></div></li>
+      <li><span class="idx">04→</span><div><b data-i18n="man4t">Один счёт — один хозяин</b><span data-i18n="man4d">Пока робот ведёт столы, он не трогает ручные входы — сопровождение, перенос уровней и закрытие остаются за вами. Это намеренно: две программы на одной позиции спорят ордерами.</span></div></li>
+    </ol>
+  </section>
+
+  <section id="screens" aria-labelledby="h2screens">
+    <div class="secHead"><span class="secIdx">04 /</span><h2 id="h2screens" data-i18n="scrTitle">Экраны программы</h2></div>
+    <p class="micro" data-i18n="scrIntro" style="margin:-8px 0 16px">
+      Снимки с рабочего счёта, декабрь 2026. Денежные суммы в кадрах скрыты — на вашем счёте будут ваши.
+      Кадры показывают интерфейс и логику, а не обещание результата. Нажмите на снимок, чтобы открыть крупно.
+    </p>
+    <div class="shotGrid">
+      <figure class="shot">
+        <a class="shotRu" href="img/ui-overview-ru.jpg" target="_blank" rel="noopener">
+          <img class="shotRu" src="img/ui-overview-ru.jpg" alt="Обзор Trimaxion: закрытая книга — P&L, винрейт, профит-фактор, индекс книги" data-i18n-alt="sc1alt" loading="lazy" width="1600" height="900" />
+        </a>
+        <a class="shotEn" href="img/ui-overview-en.jpg" target="_blank" rel="noopener">
+          <img class="shotEn" src="img/ui-overview-en.jpg" alt="Обзор Trimaxion: закрытая книга — P&L, винрейт, профит-фактор, индекс книги" data-i18n-alt="sc1alt" loading="lazy" width="1600" height="900" />
+        </a>
+        <figcaption>
+          <b data-i18n="sc1t">Обзор — закрытая книга</b>
+          <span data-i18n="sc1d">P&amp;L, винрейт, профит-фактор, ровность дней, просадка и «индекс книги» за последние 30 дней — всё по закрытым сделкам журнала, без открытых ног. Суммы в кадре скрыты; проценты — факт из журнала, а не прогноз.</span>
+        </figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="shotRu" href="img/ui-charts-ru.jpg" target="_blank" rel="noopener">
+          <img class="shotRu" src="img/ui-charts-ru.jpg" alt="Экран Графики: тёмная тема, свечи BTC-USDT без индикаторов" data-i18n-alt="sc2alt" loading="lazy" width="1600" height="900" />
+        </a>
+        <a class="shotEn" href="img/ui-charts-en.jpg" target="_blank" rel="noopener">
+          <img class="shotEn" src="img/ui-charts-en.jpg" alt="Экран Графики: тёмная тема, свечи BTC-USDT без индикаторов" data-i18n-alt="sc2alt" loading="lazy" width="1600" height="900" />
+        </a>
+        <figcaption>
+          <b data-i18n="sc2t">Графики — рабочее место</b>
+          <span data-i18n="sc2d">Чистый график: свечи, тёмная тема, любой таймфрейм от 1 минуты до дня. Отсюда же ставится ручная сделка — маржа, плечо и риск считаются до отправки, а SL/TP уходят на биржу тем же нажатием.</span>
+        </figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="shotRu" href="img/ui-scanner-ru.jpg" target="_blank" rel="noopener">
+          <img class="shotRu" src="img/ui-scanner-ru.jpg" alt="Экран Сканер: список включённых символов со статусами WAIT и причинами" data-i18n-alt="sc3alt" loading="lazy" width="1600" height="900" />
+        </a>
+        <a class="shotEn" href="img/ui-scanner-en.jpg" target="_blank" rel="noopener">
+          <img class="shotEn" src="img/ui-scanner-en.jpg" alt="Экран Сканер: список включённых символов со статусами WAIT и причинами" data-i18n-alt="sc3alt" loading="lazy" width="1600" height="900" />
+        </a>
+        <figcaption>
+          <b data-i18n="sc3t">Сканер — почему входа ещё нет</b>
+          <span data-i18n="sc3d">172 включённых символа и состояние каждого: нет латча, ADX ниже порога, гейт M5 против сигнала. Видно, что программа ждёт выполнения условий, а не «угадывает» вход.</span>
+        </figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="shotRu" href="img/ui-insights-ru.jpg" target="_blank" rel="noopener">
+          <img class="shotRu" src="img/ui-insights-ru.jpg" alt="Экран Инсайты: самодиагностика контура — строки ok и info" data-i18n-alt="sc4alt" loading="lazy" width="1600" height="900" />
+        </a>
+        <a class="shotEn" href="img/ui-insights-en.jpg" target="_blank" rel="noopener">
+          <img class="shotEn" src="img/ui-insights-en.jpg" alt="Экран Инсайты: самодиагностика контура — строки ok и info" data-i18n-alt="sc4alt" loading="lazy" width="1600" height="900" />
+        </a>
+        <figcaption>
+          <b data-i18n="sc4t">Инсайты — самодиагностика</b>
+          <span data-i18n="sc4d">Один писатель книги ордеров, баны BingX за 24 часа, проверка охраны, свежесть строк сканера. Если что-то не так — строка красная здесь, а не выясняется потом на счёте.</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="num" aria-labelledby="h2num">
+    <div class="secHead"><span class="secIdx">05 /</span><h2 id="h2num" data-i18n="numTitle">Честные цифры</h2></div>
+    <p class="micro" data-i18n="numNote" style="margin:-8px 0 14px">
+      Технические метрики прогона: симуляция на истории 2026 года плюс живая книга.
+      Симуляции и исторические тесты не гарантируют результатов в будущем.
+    </p>
+    <div class="numGrid">
+      <div class="numCell"><div class="num">1–2%</div><div class="numLabel" data-i18n="n0">счёта — риск на одну сделку: жёсткий стоп, короткий тейк</div></div>
+      <div class="numCell"><div class="num" id="maxDd">−25%</div><div class="numLabel" data-i18n="n1">максимальная просадка от пика за весь прогон (симуляция + живая книга)</div></div>
+      <div class="numCell"><div class="num" id="testDays">336</div><div class="numLabel" data-i18n="n7">дней непрерывного теста одной конфигурации, без переписывания истории</div></div>
+      <div class="numCell"><div class="num">24/7</div><div class="numLabel" data-i18n="n2">агент сканирует рынок и ведёт позиции, пока включён ПК</div></div>
+      <div class="numCell"><div class="num">170+</div><div class="numLabel" data-i18n="n4">пар сканируются круглосуточно, вход по готовому сигналу</div></div>
+      <div class="numCell"><div class="num">$100+</div><div class="numLabel" data-i18n="n6">минимальный депозит, ниже — полы биржи режут размер сделок</div></div>
+    </div>
+  </section>
+
+  <section id="req" aria-labelledby="h2req">
+    <div class="secHead"><span class="secIdx">06 /</span><h2 id="h2req" data-i18n="reqTitle">Что нужно</h2></div>
+    <div style="border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px">
+      <div style="color:var(--muted);font-size:14px" data-i18n="reqList">
+        Windows 10/11 (64-bit) · аккаунт BingX, созданный по ссылке · депозит от $100 ·
+        API-ключ «чтение + фьючерсы» без права вывода · ПК включён, пока работает агент
+        (стопы/тейки на бирже сработают и без него).
+        Доступность BingX в вашей стране проверьте сами: сервис может быть недоступен или
+        ограничен местным законодательством — ответственность за соблюдение этих правил на вас.
+      </div>
+    </div>
+  </section>
+
+  <section id="safe" aria-labelledby="h2safe">
+    <div class="secHead"><span class="secIdx">07 /</span><h2 id="h2safe" data-i18n="safeTitle">Дополнительные меры осторожности — по желанию</h2></div>
+    <p class="micro" data-i18n="safeIntro" style="margin:-8px 0 14px">
+      Всё это не обязательно. Минимум для запуска — один пункт ниже (ключ без права вывода).
+      Остальное — если хочется ещё сильнее изолировать счёт или есть сомнения.
+    </p>
+    <ol class="steps">
+      <li><span class="idx">01→</span><div><b data-i18n="sf1t">Отдельный субаккаунт BingX</b><span data-i18n="sf1d">Если удобно — заведи субаккаунт под агента и держи на нём только сумму, выделенную на алгоритмическую торговлю. Основной баланс так остаётся отдельно.</span></div></li>
+      <li><span class="idx">02→</span><div><b data-i18n="sf2t">Отдельная среда: VPS или учётная запись Windows</b><span data-i18n="sf2d">Можно запускать агента на недорогом Windows VPS или в отдельной учётной записи Windows — имеет смысл, если на основном ПК лежат криптокошельки или важные рабочие сессии.</span></div></li>
+      <li><span class="idx">03→</span><div><b data-i18n="sf3t">Белый список IP (IP Whitelist)</b><span data-i18n="sf3d">По желанию: при создании ключа привяжи его к статическому IP своего ПК или VPS — тогда ключ не сработает с другого адреса.</span></div></li>
+      <li><span class="idx">04→</span><div><b data-i18n="sf4t">Ключ без права вывода</b><span data-i18n="sf4d">Единственное обязательное: права «чтение» + «торговля фьючерсами», вывод средств выключен. Ключи лежат в файле .env на твоём ПК и уходят только на api.bingx.com.</span></div></li>
+    </ol>
+  </section>
+
+  <section id="faq" aria-labelledby="h2faq">
+    <div class="secHead"><span class="secIdx">08 /</span><h2 id="h2faq">FAQ</h2></div>
+    <details>
+      <summary data-i18n="q1">Почему бесплатно? В чём подвох?</summary>
+      <p data-i18n="a1">Подвоха нет: биржа платит мне 10% комиссии с оборота приглашённых — из своей комиссионной маржи, не из твоей прибыли и не из твоих убытков. Твой тариф торговли не меняется. Твою прибыль я не делю. Мне выгодно, чтобы твой счёт жил долго и рос: убыточный счёт закрывают, и комиссий с него больше нет.</p>
+    </details>
+    <details>
+      <summary data-i18n="q2">Ты видишь мои деньги или ключи с выводом?</summary>
+      <p data-i18n="a2">Нет. Ключ создаёшь ты, с правами «чтение + торговля фьючерсами», вывод — выключен. Деньги остаются на твоём счёте, вывести их этим ключом физически невозможно.</p>
+    </details>
+    <details>
+      <summary data-i18n="q3">Можно потерять деньги?</summary>
+      <p data-i18n="a3">Да. Это фьючерсы с плечом: минусовые серии бывают. Стопы маленькие, но серийные минусы никто не отменял. Торгуй только на те деньги, которые готов потерять.</p>
+    </details>
+    <details>
+      <summary data-i18n="q4">Компьютер должен работать круглосуточно?</summary>
+      <p data-i18n="a4">Агент сканирует рынок и открывает/ведёт позиции, пока ПК включён. Стопы и тейки стоят ордерами на бирже и сработают сами, даже если выключить программу.</p>
+    </details>
+    <details>
+      <summary data-i18n="q5">Windows антивирус ругается на файл?</summary>
+      <p data-i18n="a5">Сборка без платной подписи кода, поэтому SmartScreen может предупредить. Это нормально для небольших проектов; исходники открыты для проверки.</p>
+    </details>
+    <details>
+      <summary data-i18n="q6">А если у меня Linux / Mac / телефон?</summary>
+      <p data-i18n="a6">Пока только Windows-ПК. Телефонный агент — отдельный проект.</p>
+    </details>
+    <details>
+      <summary data-i18n="q7">Как я докажу, что зарегистрировался по ссылке, и как активируется программа?</summary>
+      <p data-i18n="a7">Код приглашения — один раз при регистрации. Дальше всё автоматом: скачиваешь по ссылкам на этой странице проверялку и дистрибутив, вписываешь в проверялку ключи API — она показывает твой UID. Пришли его в чат техподдержки <a href="https://t.me/TrimaxionAgentChat" style="color:var(--accent)">Trimaxion Agent Chat</a> (или владельцу <a href="https://t.me/Azvm9999" style="color:var(--accent)">@Azvm9999</a>) — UID попадает в зашифрованный файл лицензии в релизе на GitHub, программа при запуске сверяется с ним и сама включает торговлю. Telegram нужен только для связи: для работы программы аккаунт в нём не обязателен.</p>
+    </details>
+    <details>
+      <summary data-i18n="q8">Боюсь запускать чужие файлы. Чем ты это решаешь?</summary>
+      <p data-i18n="a8">Тем, что всё можно прочитать и сверить до запуска. В проверялке нет ни одного exe — батник из 5 строк и открытый скрипт на ~130 строк: он лежит в репозитории (папка checker) и внутри zip-а, открой в Блокноте — там два запроса к api.bingx.com (UID и баланс) и больше ничего. Для Setup и портативного zip в репозитории опубликованы SHA-256 (SECURITY.md) — сверь хэш одной строкой в PowerShell. Каждый релиз прогоняется через VirusTotal: ссылка на отчёт по хэшу файла — в SECURITY.md и в описании релиза, 70+ антивирусов видны до скачивания. Портативная версия вообще без установщика: распаковал в папку и запустил. Ключи уходят только на API биржи; вывод по ключу обязан быть выключен.</p>
+    </details>
+  </section>
+
+  <section id="risk" class="riskBox" aria-labelledby="h2risk">
+    <div class="secHead" style="border-top:0;padding-top:0;margin-bottom:10px"><span class="secIdx">09 /</span><h2 id="h2risk" data-i18n="riskTitle">Риски</h2></div>
+    <p data-i18n="riskText">
+      Торговля фьючерсами с плечом — деятельность с высоким риском. Возможна потеря всей суммы на счёте.
+      Прошлые результаты не гарантируют будущую доходность. Программа — инструмент, а не инвестиционный совет.
+      Ты отвечаешь за свои ключи, свой депозит и своё решение начать.
+    </p>
+  </section>
+
+  <footer>
+    <span data-i18n="footer">Trimaxion Agent — независимое программное обеспечение, не связанное с биржей BingX. Упоминания BingX относятся только к совместимости через официальный API. Не является инвестиционной рекомендацией. Сборка бесплатна: оплаты и подписок нет. <a href="https://github.com/ValeryMatsiukevich/TrimaxionAgent/blob/main/SECURITY.md" style="color:var(--accent)">Безопасность и SHA-256 файлов</a>.</span>
+  </footer>
+</div>
+
+<script>
+  // Реферальная ссылка: код 6SVLS6. 05.12.2026 измерено: bingxdao.te/6SVLS6 — NXDOMAIN
+  // (домен из панели 01.12 не резолвится), рабочая форма bingx.com/invite/<код> (302→200).
+  var REFERRAL_URL = 'https://bingx.com/invite/6SVLS6';
+  document.getElementById('refLink').href = REFERRAL_URL;
+  // Скачивание: публичный репо ValeryMatsiukevich/TrimaxionAgent, Release v3.1.0.
+  // Имена ассетов БЕЗ версии — ссылки latest/download не ломаются при 3.2.0.
+  // Имена ассетов менять нельзя — ссылки «всегда последняя версия» завязаны на них.
+  var CHECKER_ZIP_URL = 'https://github.com/ValeryMatsiukevich/TrimaxionAgent/releases/latest/download/trimaxion-checker.zip';
+  var SETUP_URL = 'https://github.com/ValeryMatsiukevich/TrimaxionAgent/releases/latest/download/Trimaxion-Agent-Setup.exe';
+  // Портативный zip: неподписанный Setup чаще ловит SmartScreen, «распаковал и запустил» — мягче.
+  var PORTABLE_URL = 'https://github.com/ValeryMatsiukevich/TrimaxionAgent/releases/latest/download/Trimaxion-Agent-portable.zip';
+  var dlC = document.getElementById('dlChecker');
+  var dlS = document.getElementById('dlSetup');
+  var dlP = document.getElementById('dlPortable');
+  if (dlC) dlC.href = CHECKER_ZIP_URL;
+  if (dlS) dlS.href = SETUP_URL;
+  if (dlP) dlP.href = PORTABLE_URL;
+
+  var I18N = {
+    en: {
+      brand: 'Trimaxion Agent',
+      skip: 'Skip',
+      h1: 'A trading agent for BingX.<br /><span class="accent">Free</span> — for one signup',
+      lead: 'An automated bot trades futures on your own BingX account — locally on your PC, under your own API keys. You pay nothing: the exchange pays me a commission on trading volume, your fees stay the same.',
+      chip1: 'Risk 1–2% of the account per trade',
+      chip2: 'Stops and targets are exchange orders',
+      chip3: 'API key without withdrawal rights',
+      cta: 'Sign up via the link',
+      cta2: 'How it works',
+      microUnderCta: 'Signing up via the link is the only condition. The invite code can also be entered manually.',
+      alignedNote: 'The exchange pays me 10% of your trading fees — not a share of your profit, not a cut of your losses. So my interest is simple: your account should live long and stay in profit — a losing account gets closed, and the fees stop.',
+      curveCap: '2026 simulation + live book · return since start, %',
+      curveNote: 'Until Nov 20 — an instrument run of the current configuration over the year\'s history (a SIMULATION, not live trading), after that — the live book\'s real results (updated daily). Not a promise of returns.',
+      curveAria: 'Return curve 2026: simulation and live book, percent since start',
+      howTitle: 'How it works',
+      s1t: 'BingX signup', s1d: 'Via the link above (or the code manually) — otherwise there is no free build.',
+      s2t: 'Deposit and API key', s2d: 'A key with "read + futures" permissions, withdrawal disabled. The keys stay yours.',
+      s3t: 'Download & activation', s3d: 'Links below: the checker (it shows your UID) and the build. Send the UID to the support chat — it goes into the encrypted license file in the GitHub release, and the program checks itself at startup and turns trading on. Telegram itself is not needed for the app to work.',
+      dlChecker: 'Download the Windows checker (zip: .bat + open script)',
+      dlSetup: 'Download the Windows build (Setup)',
+      dlPortable: 'Portable version (zip, no installation)',
+      dlTrust: 'Before running, verify the SHA-256 with a one-line PowerShell command and open the VirusTotal report for the hash — all hashes and links are in <a href="https://github.com/ValeryMatsiukevich/TrimaxionAgent/blob/main/SECURITY.md" style="color:var(--accent)">SECURITY.md</a>.',
+      s4t: 'Launch', s4d: 'Paste the keys → press start. The agent warms up history, places stops and take-profits on the exchange, manages the basket.',
+      whatTitle: 'What is inside',
+      f1t: 'Local, not "cloud"', f1d: 'The program runs on your Windows PC. No middleman servers: keys go nowhere except the exchange API itself.',
+      f2t: 'Stops and targets live on the exchange', f2d: 'SL/TP are placed as orders on BingX — they trigger even if you close the program.',
+      f3t: 'Basket take-profit', f3d: 'When the combined floating profit of open positions reaches the threshold, the whole basket closes at once.',
+      f4t: 'Small targets, high win rate', f4d: 'A short take-profit and a tight stop — many small wins instead of rare big ones.',
+      f5t: 'Key without withdrawal rights', f5d: 'Money stays in your account. The key physically cannot withdraw — only trade.',
+      f6t: 'One owner of the account', f6d: 'The agent holds a "lease" on the order book: no double order placement, one process — one writer.',
+      numTitle: 'Honest numbers',
+      numNote: 'Technical metrics of the run: a simulation over the 2026 history plus the live book. Simulations and historical tests do not guarantee future results.',
+      n1: 'maximum peak-to-trough drawdown over the whole run (simulation + live book)',
+      n7: 'days of a continuous test of one configuration, no history rewriting',
+      n2: 'the agent scans the market and manages positions while your PC is on',
+      n3: 'one configuration running continuously, no history rewriting',
+      n3v: '10.5 mo',
+      n4: 'pairs scanned around the clock, entry on a ready signal',
+      n5: 'entries per day on ready signals',
+      n0: 'of the account — risk per single trade: tight stop, short target',
+      n6: 'minimum deposit, below it exchange floors shrink order size',
+      reqTitle: 'What you need',
+      reqList: 'Windows 10/11 (64-bit) · a BingX account created via the link · deposit from $100 · an API key with "read + futures", no withdrawal · the PC stays on while the agent works (exchange-side stops/TPs trigger without it). Check yourself that BingX is available in your country: the service may be unavailable or restricted by local law — complying with those rules is your responsibility.',
+      q1: 'Why free? Where is the catch?',
+      a1: 'There is none: the exchange pays me a 10% commission on the invited users\' trading volume — out of its own fee margin, not out of your profit and not out of your losses. Your trading fees do not change. I take no share of your profits. I benefit from your account living long and growing: a losing account gets closed, and the fees stop.',
+      q2: 'Can you see my money or withdraw?',
+      a2: 'No. You create the key yourself with "read + futures trading" rights, withdrawal disabled. The money stays in your account — this key physically cannot withdraw it.',
+      q3: 'Can I lose money?',
+      a3: 'Yes. These are leveraged futures: losing streaks happen. Stops are small, but serial losses are real. Trade only what you are ready to lose.',
+      q4: 'Does the PC have to run 24/7?',
+      a4: 'The agent scans the market and manages positions while the PC is on. Stops and take-profits sit as orders on the exchange and trigger on their own even if the program is off.',
+      q5: 'Antivirus complains about the file?',
+      a5: 'The build has no paid code signature, so SmartScreen may warn you. Normal for small projects; the sources are open for inspection.',
+      q6: 'What about Linux / Mac / phone?',
+      a6: 'Windows PC only for now. The phone agent is a separate project.',
+      q7: 'How do I prove I signed up via the link, and how does the program activate?',
+      a7: "The invite code — once at signup. Then it is automatic: download the checker and the build via the links on this page, paste your API keys into the checker — it shows your UID. Send it to the support chat <a href=\"https://t.me/TrimaxionAgentChat\" style=\"color:var(--accent)\">Trimaxion Agent Chat</a> (or the owner <a href=\"https://t.me/Azvm9999\" style=\"color:var(--accent)\">@Azvm9999</a>) — the UID goes into the encrypted license file in the GitHub release, and the program checks itself at startup and turns trading on. Telegram is only for contact: a Telegram account is not required for the app to work.",
+      q8: 'Afraid of running unknown files? How do you address that?',
+      a8: 'By making everything readable and verifiable before you run it. The checker contains no .exe at all — a 5-line .bat launcher and an open ~130-line script published in the repository (checker folder) and inside the zip; open it in Notepad and you will see two requests to api.bingx.com (UID and balance) and nothing else. SHA-256 checksums for the Setup and the portable zip are published in SECURITY.md — verify the hash with a one-line PowerShell command. Every release is scanned on VirusTotal: the per-hash report link sits in SECURITY.md and in the release notes, so 70+ engines are visible before you download. The portable build needs no installer at all: unzip and run. Keys go only to the exchange API, and withdrawal must be disabled on the key.',
+      riskTitle: 'Risks',
+      riskText: 'Leveraged futures trading is high-risk activity. Total loss of the account balance is possible. Past performance does not guarantee future returns. The program is a tool, not investment advice. You are responsible for your keys, your deposit and your decision to start.',
+      safeTitle: 'Optional extra precautions',
+      safeIntro: 'None of this is required. The only real minimum is the last item below (a key without withdrawal rights). The rest is for those who want stronger isolation or simply have doubts.',
+      sf1t: 'A dedicated BingX sub-account', sf1d: 'If convenient, create a sub-account for the agent and keep only the capital you allocated for automated trading there. Your main balance then stays separate.',
+      sf2t: 'A separate environment: a VPS or a Windows account', sf2d: 'You can run the agent on an inexpensive Windows VPS or in a separate Windows user account — useful if your main PC holds crypto wallets or important work sessions.',
+      sf3t: 'IP whitelist', sf3d: 'Optional: when creating the key, bind it to the static IP of your PC or VPS — then the key cannot work from another address.',
+      sf4t: 'A key without withdrawal rights', sf4d: 'The only mandatory one: "read" + "futures trading" permissions, withdrawals disabled. The keys live in the .env file on your PC and go only to api.bingx.com.',
+      footer: 'Trimaxion Agent is independent software, not connected with the BingX exchange. Mentions of BingX refer only to API compatibility. Not investment advice. The build is free: no payments or subscriptions. <a href="https://github.com/ValeryMatsiukevich/TrimaxionAgent/blob/main/SECURITY.md" style="color:var(--accent)">Security & SHA-256 checksums</a>.',
+      navManual: 'Manual',
+      navScreens: 'Screens',
+      manTitle: 'The bot is optional: you can trade by hand',
+      manIntro: 'This is not a one-button box. The same interface works as an ordinary terminal: chart, channels, position-size calculator, stop and target placement. You can leave the bot off entirely — or switch it on when convenient and trade alongside it by hand.',
+      man1t: 'A manual trade in two clicks',
+      man1d: 'On the Charts tab: BUY / SELL, with margin, leverage, notional and risk calculated BEFORE sending — you see how much money leaves the account and where the stop will sit. SL and TP go to the exchange with the same click, not “by hand later”.',
+      man2t: 'Hands and the bot do not fight',
+      man2d: 'The agent never closes a manual position, never moves its levels: it is tagged “manual” and shown in the same list next to the desks. Closing it and editing levels is your decision only.',
+      man3t: 'You can skip the bot completely',
+      man3d: 'Do not arm the desks and do not start the scanner: what remains is a terminal — charts, channels, breakout marks, the size calculator and stop/target orders placed on the exchange. Same key, same account.',
+      man4t: 'One account, one owner',
+      man4d: 'While the bot runs the desks it does not touch manual entries — management, level moves and closing stay with you. That is deliberate: two programs on one position fight over orders.',
+      scrTitle: 'Screens of the program',
+      scrIntro: 'Screenshots from the working account, December 2026. Money amounts in the frames are hidden — on your account they will be your own. They show the interface and the logic, not a promise of results. Click a shot to open it large.',
+      sc1t: 'Overview — the closed book',
+      sc1d: 'P&L, win rate, profit factor, day consistency, drawdown and the “book index” over the last 30 days — all from closed journal trades, no open legs. Amounts in the frame are hidden; the percentages are a fact from the journal, not a forecast.',
+      sc1alt: 'Trimaxion dashboard: BTC chart with channels, account equity and a table of 35 trading desks',
+      sc2t: 'Charts — the workspace',
+      sc2d: 'A clean chart: candles, dark theme, any timeframe from 1 minute to a day. Manual trades are placed from here too — margin, leverage and risk are calculated before sending, and SL/TP go to the exchange with the same click.',
+      sc2alt: 'Charts screen: VANA-USDT candles with channels and Break Up / Break Down marks',
+      sc3t: 'Scanner — why there is no entry yet',
+      sc3d: '172 enabled symbols and the state of each: no latch, ADX below the threshold, the M5 gate against the signal. You can see that the program waits for its conditions instead of guessing entries.',
+      sc3alt: 'Scanner screen: the list of enabled symbols with WAIT statuses and reasons',
+      sc4t: 'Insights — self-diagnostics',
+      sc4d: 'A single writer of the order book, BingX bans over the last 24 hours, a guard check, freshness of scanner rows. If something is wrong, the row is red here — instead of surfacing later on the account.',
+      sc4alt: 'Insights screen: circuit self-diagnostics checklist with ok and info rows',
+      navHow: 'How it works', navWhat: 'Inside', navNum: 'Numbers', navReq: 'Requirements', navSafe: 'Security', navFaq: 'FAQ', navRisk: 'Risks'
+    }
+  };
+
+  var NODES = Array.prototype.slice.call(document.querySelectorAll('[data-i18n], [data-i18n-aria], [data-i18n-alt]'));
+  function applyLang(lang) {
+    var ru = lang !== 'en';
+    document.documentElement.lang = ru ? 'ru' : 'en';
+    NODES.forEach(function (el) {
+      if (el.hasAttribute('data-i18n')) {
+        if (ru) {
+          if (el.dataset.ru === undefined) el.dataset.ru = el.innerHTML;
+          else el.innerHTML = el.dataset.ru;
+        } else {
+          if (el.dataset.ru === undefined) el.dataset.ru = el.innerHTML;
+          el.innerHTML = I18N.en[el.getAttribute('data-i18n')] || el.dataset.ru;
+        }
+      }
+      if (el.getAttribute('data-i18n-aria')) {
+        if (el.dataset.ruAria === undefined) el.dataset.ruAria = el.getAttribute('aria-label') || '';
+        el.setAttribute('aria-label', (!ru && I18N.en[el.getAttribute('data-i18n-aria')]) || el.dataset.ruAria);
+      }
+      if (el.getAttribute('data-i18n-alt')) {
+        if (el.dataset.ruAlt === undefined) el.dataset.ruAlt = el.getAttribute('alt') || '';
+        el.setAttribute('alt', (!ru && I18N.en[el.getAttribute('data-i18n-alt')]) || el.dataset.ruAlt);
+      }
+    });
+    if (typeof renderCurve === 'function' && typeof CURVE !== 'undefined') renderCurve(); // SVG-подписи («старт», оси) тоже переводим
+    document.getElementById('langRu').setAttribute('aria-pressed', String(ru));
+    document.getElementById('langEn').setAttribute('aria-pressed', String(!ru));
+    try { localStorage.setItem('tmx-landing-lang', ru ? 'ru' : 'en'); } catch (e) { /* приватный режим */ }
+  }
+  document.getElementById('langRu').addEventListener('click', function () { applyLang('ru'); });
+  document.getElementById('langEn').addEventListener('click', function () { applyLang('en'); });
+  var saved = 'ru';
+  try { saved = localStorage.getItem('tmx-landing-lang') || 'ru'; } catch (e) { /* приватный режим */ }
+  if (saved === 'en') applyLang('en');
+
+  // Летающая навигация: выпрыгивает после героя, подсвечивает текущую секцию (scrollspy).
+  var flyNav = document.getElementById('flyNav');
+  var flyLinks = Array.prototype.slice.call(flyNav.querySelectorAll('a'));
+  var sections = flyLinks
+    .map(function (a) { return document.querySelector(a.getAttribute('href')); })
+    .filter(Boolean);
+  function onScroll() {
+    var past = window.scrollY > 320;
+    flyNav.classList.toggle('flyNavVisible', past);
+    var current = null;
+    for (var i = 0; i < sections.length; i++) {
+      if (sections[i].getBoundingClientRect().top <= 120) current = sections[i];
+    }
+    flyLinks.forEach(function (a) {
+      a.classList.toggle('flyActive', !!current && a.getAttribute('href') === '#' + current.id);
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Кривая счёта: [дни от эпохи, эквити в долларах витрины]. Начало — симуляция 2026 (приборный
+  // прогон b26 от 20.11, старт $100), с 21.11 дописываются живые дни книги (update-landing-curve.mjs
+  // и ежедневный results-publisher). Слой ПРИБОРА — на витрине живёт ТОЛЬКО с пометкой «симуляция»
+  // (правило слоёв чисел). ЦИФРА «+N%» и подпись берутся ИЗ CURVE при рендере — не хардкодятся,
+  // иначе каждый день публикации делал бы статистику устаревшей.
+  /* Обновление кривой: node scripts/update-landing-curve.mjs (симуляция b26 + живая книга) */
+  /* CURVE:BEGIN */ /* units:usd */
+  var CURVE = [
+    [20456,100],[20458,98.36],[20459,99.18],[20460,104.27],[20461,101.58],[20462,102.44],[20462,99.53],[20463,99.38],[20464,102.11],[20465,101.73],
+    [20465,91.71],[20466,94.2],[20467,103.78],[20470,105.91],[20470,99.24],[20471,96.87],[20472,92.22],[20472,87.04],[20474,90.09],[20475,92.98],
+    [20476,96.33],[20477,97.93],[20478,99.04],[20479,103.2],[20479,111.73],[20480,105.93],[20481,105.29],[20481,97.38],[20483,100.56],[20484,115.4],
+    [20488,118.67],[20489,126.78],[20489,123.36],[20491,147.2],[20494,153.8],[20494,172.71],[20495,175.49],[20501,176.73],[20503,180.89],[20503,186.38],
+    [20504,189.67],[20507,188.76],[20508,191.11],[20512,186.4],[20515,187.27],[20517,174.76],[20518,182.31],[20519,185.27],[20520,183.22],[20523,182.44],
+    [20524,189.24],[20525,180.29],[20526,183.56],[20527,191.67],[20528,200.62],[20529,218.53],[20531,211.07],[20534,210.02],[20536,223.87],[20538,222.24],
+    [20538,219.87],[20539,213.73],[20541,228.69],[20543,220.31],[20545,215.84],[20545,222.22],[20547,216.33],[20548,218.89],[20549,225.04],[20552,209],
+    [20553,217.91],[20554,229.67],[20555,228.82],[20556,213.91],[20557,241.16],[20557,260.82],[20558,262.07],[20559,279.58],[20559,296.22],[20561,312.6],
+    [20562,316.38],[20564,315.22],[20564,331.64],[20565,316.98],[20566,318.76],[20567,296.73],[20567,312.76],[20568,319.53],[20569,321.04],[20571,302],
+    [20571,313.96],[20572,319],[20573,319.78],[20573,342.6],[20574,337.47],[20575,349.84],[20575,356.96],[20576,360.31],[20577,355.36],[20578,339.73],
+    [20578,347.53],[20579,363.47],[20580,381.64],[20580,360.51],[20581,356.58],[20582,386.16],[20583,386.6],[20584,414.89],[20585,429.44],[20586,451.31],
+    [20586,438.82],[20587,399.71],[20588,414.49],[20589,409.71],[20591,413.07],[20594,426.84],[20594,418.98],[20595,405.09],[20596,364.58],[20597,367.4],
+    [20598,419.67],[20599,402.22],[20599,404.58],[20600,353.58],[20603,364.53],[20606,353.11],[20608,396.07],[20613,392.4],[20614,396.89],[20615,404.58],
+    [20617,381.27],[20620,365.91],[20621,355.33],[20622,363.62],[20623,417.84],[20623,421.84],[20625,432.6],[20625,444.04],[20626,437.56],[20627,461.93],
+    [20628,456.38],[20628,453.09],[20629,480],[20630,518.47],[20632,519.93],[20633,536.4],[20635,527.76],[20636,510.33],[20638,458.07],[20639,441.91],
+    [20642,445.64],[20643,480.2],[20644,474.47],[20645,487.47],[20646,500.84],[20646,462.29],[20647,488.69],[20650,484.27],[20651,486.8],[20652,498.87],
+    [20653,502.73],[20653,517.78],[20654,507.82],[20655,498.18],[20658,489.47],[20659,498.4],[20661,521],[20665,534.62],[20666,559.53],[20667,566.98],
+    [20668,547.29],[20670,554.47],[20670,560.53],[20672,557.56],[20673,546.73],[20676,555.09],[20677,564.76],[20678,587.76],[20679,598.09],[20680,604.31],
+    [20681,572.98],[20683,576.58],[20683,613.4],[20684,619.04],[20685,628.69],[20689,659.98],[20690,685.62],[20692,672.6],[20694,652.73],[20696,695.96],
+    [20697,696.62],[20698,706.67],[20700,738.51],[20704,718.58],[20705,737.56],[20706,777.42],[20707,804.07],[20707,813.64],[20708,715.69],[20709,715.96],
+    [20710,732.02],[20710,719.22],[20711,757.31],[20712,645.71],[20713,609.67],[20714,621.33],[20714,653.29],[20716,667.73],[20717,668.13],[20721,673.07],
+    [20721,679.58],[20722,723.18],[20723,739.53],[20725,771.09],[20725,712.84],[20727,729.07],[20728,739.76],[20731,712.44],[20732,715.31],[20733,694.27],
+    [20735,685.78],[20738,721.27],[20739,719.51],[20741,733.71],[20742,747.71],[20743,764.24],[20744,812.42],[20745,819.04],[20746,852.91],[20746,863.4],
+    [20747,875.36],[20748,897.13],[20749,856.91],[20751,874.31],[20752,845.18],[20752,854.38],[20753,839.53],[20756,836.96],[20757,864.24],[20758,874.64],
+    [20759,876.51],[20759,907.82],[20760,937.07],[20761,935.13],[20767,898.33],[20768,889.29],[20770,893.02],[20776,916.62],[20779,975.34],[20780,985.7],
+    [20781,1036.2],[20782,979.83],[20783,979.73],[20784,988.46],[20785,997.89],[20786,1009.75],[20787,1009.75],[20788,1009.75],[20789,1040.64],[20790,1129.67],
+    [20791,1222.39],[20792,1234.04],
+  ]
+  /* CURVE:END */;
+  function fmtNum(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+  function renderCurve() {
+    var holder = document.getElementById('curveSvg');
+    if (!holder) return;
+    // Витрина показывает кривую в ПРОЦЕНТАХ доходности от старта (0% …), не в долларах:
+    // комплаенс BingX/GitHub не должен читать «$1 234» как обещание дохода (решение 05.12).
+    // CURVE хранит доллары витрины (старт $100) — нормируем здесь, метрики считаем по сырым.
+    var raw = CURVE.map(function (p) { return [p[0] * 86400000, p[1]]; });
+    var base = raw[0][1];
+    var pts = raw.map(function (p) { return [p[0], Math.round(((p[1] / base) - 1) * 1000) / 10]; });
+    var x0 = pts[0][0], x1 = pts[pts.length - 1][0];
+    var lastPct = pts[pts.length - 1][1];
+    var y0 = 0, y1 = Math.max(200, Math.ceil((lastPct * 1.12) / 200) * 200); // линейная шкала, %
+    var W = 800, H = 250, PL = 46, PR = 60, PT = 12, PB = 24;
+    var lx = function (v) { return PL + ((v - x0) / (x1 - x0)) * (W - PL - PR); };
+    var ly = function (v) { return PT + (1 - (v - y0) / (y1 - y0)) * (H - PT - PB); };
+    var d = '';
+    pts.forEach(function (p, i) { d += (i ? 'L' : 'M') + lx(p[0]).toFixed(1) + ',' + ly(p[1]).toFixed(1); });
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg">';
+    var grid = [];
+    for (var g = 0; g <= y1; g += 200) grid.push(g);
+    grid.forEach(function (g) {
+      s += '<line x1="' + PL + '" x2="' + (W - PR) + '" y1="' + ly(g).toFixed(1) + '" y2="' + ly(g).toFixed(1) + '" stroke="rgba(255,255,255,0.07)"/>';
+      s += '<text x="' + (PL - 6) + '" y="' + (ly(g) + 4).toFixed(1) + '" text-anchor="end">' + g + '%</text>';
+    });
+    s += '<line class="investLine" x1="' + PL + '" x2="' + (W - PR) + '" y1="' + ly(0).toFixed(1) + '" y2="' + ly(0).toFixed(1) + '"/>';
+    var invLabel = document.documentElement.lang === 'en' ? 'start' : 'старт';
+    s += '<text x="' + (PL + 4) + '" y="' + (ly(0) - 5).toFixed(1) + '">' + invLabel + '</text>';
+    for (var m = 0; m <= 10; m += 2) {
+      var t = Date.UTC(2026, m, 1);
+      if (t < x0 || t > x1) continue;
+      var lbl = '01.' + (m + 1 < 10 ? '0' + (m + 1) : '' + (m + 1));
+      s += '<text x="' + lx(t).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle">' + lbl + '</text>';
+      s += '<line x1="' + lx(t).toFixed(1) + '" x2="' + lx(t).toFixed(1) + '" y1="' + (H - PB) + '" y2="' + (H - PB + 4) + '" stroke="rgba(255,255,255,0.2)"/>';
+    }
+    s += '<path class="curveLine" d="' + d + '"/>';
+    var last = pts[pts.length - 1];
+    var ex = lx(last[0]).toFixed(1), ey = ly(last[1]).toFixed(1);
+    // Число в конце кривой не подписываем: витрина показывает форму и технические метрики.
+    // Живая точка на конце: пульс (ядро + расходящееся кольцо) — как на графике эквити.
+    var noMotion = false;
+    try { noMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { /* старый браузер */ }
+    if (noMotion) {
+      s += '<circle cx="' + ex + '" cy="' + ey + '" r="4" fill="#34d399"/>';
+    } else {
+      s += '<circle cx="' + ex + '" cy="' + ey + '" r="4" fill="#34d399">'
+        + '<animate attributeName="r" values="3.5;4.5;3.5" dur="1.6s" repeatCount="indefinite"/>'
+        + '<animate attributeName="opacity" values="1;0.55;1" dur="1.6s" repeatCount="indefinite"/>'
+        + '</circle>';
+      s += '<circle cx="' + ex + '" cy="' + ey + '" r="6" fill="none" stroke="#34d399" stroke-width="1.5">'
+        + '<animate attributeName="r" values="5;15" dur="1.6s" repeatCount="indefinite"/>'
+        + '<animate attributeName="opacity" values="0.8;0" dur="1.6s" repeatCount="indefinite"/>'
+        + '</circle>';
+    }
+    s += '</svg>';
+    holder.innerHTML = s;
+    // Технические метрики из самой кривой (не хардкод): максимальная просадка от пика
+    // и число дней прогона. Финансового итога на витрине не показываем (решение 05.12).
+    // Просадку считаем по СЫРЫМ долларам (raw): в процентах кривая начинается с 0 и
+    // отношение к пику на старте даёт деление на ноль.
+    var peak = -Infinity, maxDd = 0;
+    for (var i = 0; i < raw.length; i++) {
+      if (raw[i][1] > peak) peak = raw[i][1];
+      var dd = raw[i][1] / peak - 1;
+      if (dd < maxDd) maxDd = dd;
+    }
+    var days = Math.round((pts[pts.length - 1][0] - pts[0][0]) / 86400000);
+    var ddEl = document.getElementById('maxDd');
+    if (ddEl) ddEl.textContent = '−' + (Math.abs(maxDd) * 100).toFixed(0) + '%';
+    var daysEl = document.getElementById('testDays');
+    if (daysEl) daysEl.textContent = fmtNum(days);
+  }
+  renderCurve();
+
+  // ── Интро + шторм: кораблик залетает, редкие молнии бьют фоном (дух splash.html) ──
+  var reduced = false;
+  try { reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { /* старый браузер */ }
+  var intro = document.getElementById('intro');
+  var shipDock = document.querySelector('.shipDock');
+
+  function endIntro() {
+    if (!intro) return;
+    intro.classList.add('gone');
+    intro = null;
+  }
+  if (reduced) endIntro();
+  else {
+    setTimeout(endIntro, 1750);
+    document.getElementById('introSkip').addEventListener('click', endIntro);
+  }
+
+  // Молнии: канвас на весь экран, разряд — ломаная от верха к случайной точке с ветками.
+  // Редкие: первый удар в момент интро, дальше паузы 2.6–6.2 с (как на заставке).
+  var canvas = document.getElementById('storm');
+  var ctx = canvas.getContext('2d');
+  var ship = document.getElementById('introShip');
+  var dockShip = shipDock;
+  function sizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  sizeCanvas();
+  window.addEventListener('resize', sizeCanvas);
+
+  function boltPath(x0, y0, x1, y1, displace) {
+    // Срединное смещение: основная линия + 2 короткие ветки.
+    var pts = [{ x: x0, y: y0 }, { x: x1, y: y1 }];
+    for (var pass = 0; pass < 5; pass++) {
+      var next = [];
+      for (var i = 0; i < pts.length - 1; i++) {
+        var a = pts[i], b = pts[i + 1];
+        var mx = (a.x + b.x) / 2 + (Math.random() - 0.5) * displace;
+        var my = (a.y + b.y) / 2 + (Math.random() - 0.5) * displace * 0.4;
+        next.push(a, { x: mx, y: my });
+      }
+      next.push(pts[pts.length - 1]);
+      pts = next;
+      displace *= 0.55;
+    }
+    return pts;
+  }
+  function drawBolt(pts, alpha, width) {
+    ctx.beginPath();
+    ctx.moveTo(pts[0].x, pts[0].y);
+    for (var i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+    ctx.strokeStyle = 'rgba(147, 197, 253, ' + alpha + ')';
+    ctx.lineWidth = width;
+    ctx.shadowColor = 'rgba(96, 165, 250, 0.8)';
+    ctx.shadowBlur = 14;
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+  }
+  function strike(duringIntro, dockAnchor) {
+    // Интро — рядом с корабликом в центре; dockAnchor — разряд возле летающего у шапки;
+    // иначе — случайно по фону (редкий шторм).
+    var strong = duringIntro ? 0.9 : dockAnchor ? 0.7 : 0.4;
+    var targetX, targetY;
+    if (duringIntro) {
+      targetX = window.innerWidth / 2 + (Math.random() - 0.5) * 460;
+      targetY = window.innerHeight * (0.25 + Math.random() * 0.3);
+    } else if (dockAnchor) {
+      targetX = dockAnchor.cx + (Math.random() - 0.5) * 130;
+      targetY = dockAnchor.cy + (Math.random() - 0.5) * 50;
+    } else {
+      targetX = Math.random() * window.innerWidth;
+      targetY = window.innerHeight * (0.25 + Math.random() * 0.3);
+    }
+    var startX = targetX + (Math.random() - 0.5) * (dockAnchor ? 120 : 200);
+    var main = boltPath(startX, -20, targetX, targetY, dockAnchor ? 80 : 130);
+    // Два прохода: широкое слабое свечение + яркое ядро, держим 280 мс.
+    drawBolt(main, strong * 0.5, (strong > 0.5 ? 2.4 : 1.6) + 4);
+    drawBolt(main, strong, strong > 0.5 ? 2.4 : 1.6);
+    drawBolt(boltPath(main[main.length - 1].x, main[main.length - 1].y, main[main.length - 1].x + (Math.random() - 0.5) * 120, main[main.length - 1].y + 50 + Math.random() * 60, 60), strong * 0.55, 1.1);
+    // Кораблик вздрагивает от близкого разряда
+    var target = duringIntro ? ship : dockShip;
+    if (target && Math.abs((target.getBoundingClientRect().left + 30) - targetX) < 300) {
+      target.classList.remove('jolt');
+      void target.offsetWidth;
+      target.classList.add('jolt');
+    }
+    setTimeout(function () { ctx.clearRect(0, 0, canvas.width, canvas.height); }, 280);
+  }
+  function dockRect() {
+    if (!dockShip) return null;
+    var r = dockShip.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > window.innerHeight) return null; // ушёл за экран — бьём по фону
+    return { cx: r.left + r.width / 2, cy: r.top + r.height / 2 };
+  }
+  if (!reduced) {
+    setTimeout(function () { strike(true); }, 520);
+    setTimeout(function () { strike(true); }, 980);
+    (function idle() {
+      setTimeout(function () {
+        // Почти каждый второй разряд — возле летающего кораблика (он в шапке слева).
+        var anchor = Math.random() < 0.5 ? dockRect() : null;
+        strike(false, anchor);
+        idle();
+      }, 2600 + Math.random() * 3600);
+    })();
+  }
+</script>
+</body>
+</html>
