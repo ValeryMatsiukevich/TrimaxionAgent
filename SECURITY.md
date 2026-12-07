@@ -4,8 +4,8 @@
 
 | Файл | Размер | SHA-256 | VirusTotal |
 |---|---|---|---|
-| `Trimaxion-Agent-Setup.exe` | 102081 КБ | `1a8484f11bed30ee883b6a4cffb8efd8631465dc2965aabada5c3dac0c6061da` | [отчёт](https://www.virustotal.com/gui/file/1a8484f11bed30ee883b6a4cffb8efd8631465dc2965aabada5c3dac0c6061da) |
-| `Trimaxion-Agent-portable.zip` | 141729 КБ | `e4823c883cdfacca7c588e31bf86d43cd0018324612d256e9a5a265490c22f0b` | [отчёт](https://www.virustotal.com/gui/file/e4823c883cdfacca7c588e31bf86d43cd0018324612d256e9a5a265490c22f0b) |
+| `Trimaxion-Agent-Setup.exe` | 102084 КБ | `2f981b279aa6cc0e072d77cdb4190e68028b0c4b6377b14f19518f3dc8316e75` | [отчёт](https://www.virustotal.com/gui/file/2f981b279aa6cc0e072d77cdb4190e68028b0c4b6377b14f19518f3dc8316e75) |
+| `Trimaxion-Agent-portable.zip` | 141732 КБ | `918bb91ba7c5065b2297ca6f719cb4b6e0ccd2fc920536f6be83e44c4abbf5e9` | [отчёт](https://www.virustotal.com/gui/file/918bb91ba7c5065b2297ca6f719cb4b6e0ccd2fc920536f6be83e44c4abbf5e9) |
 | `trimaxion-checker.zip` | 6 КБ | `9806d5bb120181fcab7c8ea7f5a9f707a82363bddf225ec0634c993b31ca5cf1` | [отчёт](https://www.virustotal.com/gui/file/9806d5bb120181fcab7c8ea7f5a9f707a82363bddf225ec0634c993b31ca5cf1) |
 
 ## Как проверить (Windows)
