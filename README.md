@@ -4,8 +4,8 @@
 
 An independent third-party tool for trading USDT perpetual futures on BingX. It runs locally on
 your own Windows PC with your own API keys (withdrawal rights disabled). This repository is the
-shop window: the landing page, the key checker, the license file, publication and a release with
-builds. The trading-core sources are not published.
+shop window: the landing page, the license file, publication and a release with builds. The
+trading-core sources are not published; the key checker is open but not required for activation.
 
 **Not affiliated with BingX and not an official exchange product.** Leveraged futures trading is
 risky; past results do not guarantee future ones.
@@ -17,10 +17,10 @@ risky; past results do not guarantee future ones.
 | `index.html` | landing page (GitHub Pages) |
 | Releases → `Trimaxion-Agent-Setup.exe` | installer for Windows 10/11 (x64) |
 | Releases → `Trimaxion-Agent-portable.zip` | portable build: unzip anywhere and run `TrimaxionAgent.exe` |
-| Releases → `trimaxion-checker.zip` | key checker: a `.bat` launcher + the open `uid.ps1` |
+| Releases → `trimaxion-checker.zip` | optional key checker: a `.bat` launcher + the open `uid.ps1` (not needed for activation) |
 | Releases → `license.bin` | encrypted list of UIDs for activated builds |
 | Releases → `results.json` | live book results (updated daily) |
-| `checker/` | the same checker scripts in plain text |
+| `checker/` | the same checker scripts in plain text (optional) |
 | `img/` | screenshots of the app, used by the landing page and this README |
 | `SECURITY.md` | SHA-256 of the current files, VirusTotal report links and how to verify |
 
@@ -41,9 +41,11 @@ a single order-book writer, BingX bans over 24 hours, a guard check.
 
 1. Signing up on BingX via the author's invitation is the only condition for the free build.
 2. You create an API key: "read" + "futures trading" permissions, **withdrawal disabled**.
-3. The checker shows your UID. The UID goes into the encrypted `license.bin`; at startup the app
-   verifies itself against it and enables trading on its own. Telegram is only for contact — you
-   do not need a Telegram account for the app to work.
+3. At startup the app reads the UID of your API key itself. After signing up via the link,
+   install the app and message the owner — they activate your UID. There is no UID to send:
+   the app reads it itself. If the app is already running, activation arrives within 6 hours
+   or after a restart. Telegram is only for contact — you do not need a Telegram account for
+   the app to work.
 4. The build installs into its own folder. If keys are missing, the app shows instructions with
    the exact `.env` path — keys are read only from there, never searched anywhere else.
 
@@ -60,6 +62,7 @@ desks and the scanner entirely — what remains is a terminal on the same accoun
 - The portable zip is for those who prefer not to run an unsigned installer: unzip into your own
   folder and run `TrimaxionAgent.exe`; a `.env` with instructions appears next to it.
 - The checker is plain text (`.ps1`, ~130 lines) plus a launcher `.bat`; no executables at all.
+  It is optional: activation works without it, the app reads the UID itself.
 - No telemetry in the build: keys go only to the BingX API.
 - No paid code signature — that is why SmartScreen may warn. File hashes and VirusTotal report
   links by hash are in `SECURITY.md`; verify before running.
