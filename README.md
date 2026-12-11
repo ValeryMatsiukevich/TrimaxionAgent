@@ -34,7 +34,7 @@ Screenshots from the working account, December 2026, 30-day window. Money amount
 are hidden — on your account they will be your own.
 
 Two more screens: [Scanner](img/ui-scanner-en.jpg) — the state of 172 symbols and why there is no
-entry yet (no latch, ADX below threshold); [Insights](img/ui-insights-en.jpg) — self-diagnostics:
+entry yet; [Insights](img/ui-insights-en.jpg) — self-diagnostics:
 a single order-book writer, BingX bans over 24 hours, a guard check.
 
 ## How it works
