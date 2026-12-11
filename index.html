@@ -451,8 +451,8 @@
       <div class="numCell numCell--pair">
         <div class="numPair">
           <div>
-            <div class="num" id="pf">1.25</div>
-            <div class="numLabel" data-i18n="n9">профит-фактор: сумма прибылей / сумма убытков за приборный прогон (2 351 сделка)</div>
+            <div class="num" id="pf">—</div>
+            <div class="numLabel" data-i18n="n9">профит-фактор по дневным доходностям кривой (симуляция + реальные сделки)</div>
           </div>
           <div>
             <div class="num" id="sharpe">3.8</div>
@@ -593,7 +593,7 @@
       numNote: 'Technical metrics of the run: a simulation over the 2026 history plus real trades on the live account. Simulations and historical tests do not guarantee future results.',
       n1: 'maximum peak-to-trough drawdown over the whole run (simulation + real trades)',
       n8: 'Sharpe ratio on the daily returns of the same run (risk-free rate zero)',
-      n9: 'profit factor: gross profit / gross loss over the instrument run (2,351 trades)',
+      n9: 'profit factor on the curve\'s daily returns (simulation + real trades)',
       n7: 'days of a continuous test of one configuration, no history rewriting',
       n2: 'the agent scans the market and manages positions while your PC is on',
       n3: 'one configuration running continuously, no history rewriting',
@@ -864,8 +864,9 @@
     if (ddEl) ddEl.textContent = '−' + (Math.abs(maxDd) * 100).toFixed(0) + '%';
     var daysEl = document.getElementById('testDays');
     if (daysEl) daysEl.textContent = fmtNum(days);
-    // PF 1.25 — из trades-b26.jsonl (2351 сделка): Σ pnlUsdt>0 / |Σ pnlUsdt<0|.
-    // Это приборный слой за 305 дней; реальные сделки за 30 дней дают 1.77 — не смешивать окна.
+    // PF — динамически по дневным доходностям той же кривой, что и Шарп:
+    // сумма плюсовых дневных изменений / |сумма минусовых|. Приборный PF 1.25
+    // (2 351 сделка b26) — фиксированный слой, на витрине заменён динамикой.
     // Шарп по дневным доходностям того же ряда (rf = 0, ×√365). Дубли дня в CURVE
     // (два апдейта за сутки) схлопываем в последнюю точку, пропуски дней (нет сделок)
     // заполняем последним известным значением — такой день даёт доходность 0, как в Обзоре.
@@ -889,6 +890,14 @@
     var sd = rets.length > 1 ? Math.sqrt(vr / (rets.length - 1)) : 0;
     var shEl = document.getElementById('sharpe');
     if (shEl) shEl.textContent = sd > 0 ? (mu / sd * Math.sqrt(365)).toFixed(1) : '—';
+    // PF по дневным изменениям кривой (симуляция + реальные сделки), как и Шарп.
+    var pfGain = 0, pfLoss = 0;
+    for (var pfi = 1; pfi < filled.length; pfi++) {
+      var pfDiff = filled[pfi] - filled[pfi - 1];
+      if (pfDiff > 0) pfGain += pfDiff; else pfLoss += -pfDiff;
+    }
+    var pfEl = document.getElementById('pf');
+    if (pfEl) pfEl.textContent = pfLoss > 0 ? (pfGain / pfLoss).toFixed(2) : '—';
   }
   renderCurve();
   updateCurveUpdatedLabel();
