@@ -486,7 +486,7 @@
       <li><span class="idx">01→</span><div><b data-i18n="sf1t">Отдельный субаккаунт BingX</b><span data-i18n="sf1d">Если удобно — заведи субаккаунт под агента и держи на нём только сумму, выделенную на алгоритмическую торговлю. Основной баланс так остаётся отдельно.</span></div></li>
       <li><span class="idx">02→</span><div><b data-i18n="sf2t">Отдельная среда: VPS или учётная запись Windows</b><span data-i18n="sf2d">Можно запускать агента на недорогом Windows VPS или в отдельной учётной записи Windows — имеет смысл, если на основном ПК лежат криптокошельки или важные рабочие сессии.</span></div></li>
       <li><span class="idx">03→</span><div><b data-i18n="sf3t">Белый список IP (IP Whitelist)</b><span data-i18n="sf3d">По желанию: при создании ключа привяжи его к статическому IP своего ПК или VPS — тогда ключ не сработает с другого адреса.</span></div></li>
-      <li><span class="idx">04→</span><div><b data-i18n="sf4t">Ключ без права вывода</b><span data-i18n="sf4d">Единственное обязательное: права «чтение» + «торговля фьючерсами», вывод средств выключен. Ключи лежат в файле .env на твоём ПК и уходят только на api.bingx.com.</span></div></li>
+      <li><span class="idx">04→</span><div><b data-i18n="sf4t">Ключ без права вывода</b><span data-i18n="sf4d">Единственное обязательное: права «чтение» + «торговля фьючерсами», вывод средств выключен. Ключи лежат в файле .env на твоём ПК и уходят только на open-api.bingx.com.</span></div></li>
     </ol>
   </section>
 
@@ -510,7 +510,7 @@
     </details>
     <details>
       <summary data-i18n="q5">Windows антивирус ругается на файл?</summary>
-      <p data-i18n="a5">Сборка без платной подписи кода, поэтому SmartScreen может предупредить. Это нормально для небольших проектов; исходники открыты для проверки.</p>
+      <p data-i18n="a5">Сборка без платной подписи кода, поэтому SmartScreen может предупредить. Это нормально для небольших проектов; хэши файлов и отчёты VirusTotal каждого релиза опубликованы, код проверялки ключей открыт.</p>
     </details>
     <details>
       <summary data-i18n="q6">А если у меня Linux / Mac / телефон?</summary>
@@ -613,7 +613,7 @@
       q4: 'Does the PC have to run 24/7?',
       a4: 'The agent scans the market and manages positions while the PC is on. Stops and take-profits sit as orders on the exchange and trigger on their own even if the program is off.',
       q5: 'Antivirus complains about the file?',
-      a5: 'The build has no paid code signature, so SmartScreen may warn you. Normal for small projects; the sources are open for inspection.',
+      a5: 'The build has no paid code signature, so SmartScreen may warn you. Normal for small projects; per-release file hashes and VirusTotal reports are published, and the key checker\'s code is open.',
       q6: 'What about Linux / Mac / phone?',
       a6: 'Windows PC only for now. The phone agent is a separate project.',
       q7: 'How do I prove I signed up via the link, and how does the program activate?',
@@ -627,7 +627,7 @@
       sf1t: 'A dedicated BingX sub-account', sf1d: 'If convenient, create a sub-account for the agent and keep only the capital you allocated for automated trading there. Your main balance then stays separate.',
       sf2t: 'A separate environment: a VPS or a Windows account', sf2d: 'You can run the agent on an inexpensive Windows VPS or in a separate Windows user account — useful if your main PC holds crypto wallets or important work sessions.',
       sf3t: 'IP whitelist', sf3d: 'Optional: when creating the key, bind it to the static IP of your PC or VPS — then the key cannot work from another address.',
-      sf4t: 'A key without withdrawal rights', sf4d: 'The only mandatory one: "read" + "futures trading" permissions, withdrawals disabled. The keys live in the .env file on your PC and go only to api.bingx.com.',
+      sf4t: 'A key without withdrawal rights', sf4d: 'The only mandatory one: "read" + "futures trading" permissions, withdrawals disabled. The keys live in the .env file on your PC and go only to open-api.bingx.com.',
       footer: 'Trimaxion Agent is independent software, not connected with the BingX exchange. Mentions of BingX refer only to API compatibility. Not investment advice. The build is free: no payments or subscriptions. <a href="https://github.com/ValeryMatsiukevich/TrimaxionAgent/blob/main/SECURITY.md" style="color:var(--accent)">Security & SHA-256 checksums</a>.',
       navManual: 'Manual',
       navScreens: 'Screens',
