@@ -19,7 +19,7 @@ risky; past results do not guarantee future ones.
 | Releases → `Trimaxion-Agent-portable.zip` | portable build: unzip anywhere and run `TrimaxionAgent.exe` |
 | Releases → `trimaxion-checker.zip` | optional key checker: a `.bat` launcher + the open `uid.ps1` (not needed for activation) |
 | Releases → `license.bin` | encrypted list of UIDs for activated builds |
-| Releases → `results.json` | live book results (updated daily) |
+| Releases → `results.json` | results from the live account (updated daily) |
 | `checker/` | the same checker scripts in plain text (optional) |
 | `img/` | screenshots of the app, used by the landing page and this README |
 | `SECURITY.md` | SHA-256 of the current files, VirusTotal report links and how to verify |
@@ -43,7 +43,7 @@ a single order-book writer, BingX bans over 24 hours, a guard check.
 2. You create an API key: "read" + "futures trading" permissions, **withdrawal disabled**.
 3. At startup the app reads the UID of your API key itself. After signing up via the link,
    install the app and message the owner — they activate your UID. There is no UID to send:
-   the app reads it itself. If the app is already running, activation arrives within 6 hours
+   the app reads it itself. If the app is already running, activation arrives within an hour
    or after a restart. Telegram is only for contact — you do not need a Telegram account for
    the app to work.
 4. The build installs into its own folder. If keys are missing, the app shows instructions with
@@ -65,7 +65,7 @@ desks and the scanner entirely — what remains is a terminal on the same accoun
   It is optional: activation works without it, the app reads the UID itself.
 - No telemetry in the build: keys go only to the BingX API.
 - No paid code signature — that is why SmartScreen may warn. File hashes and VirusTotal report
-  links by hash are in `SECURITY.md`; verify before running.
+  links by hash are in `SECURITY.md`; you can verify before running.
 
 ## Links
 
