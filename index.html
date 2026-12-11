@@ -329,8 +329,8 @@
     <ol class="steps">
       <li><span class="idx">01→</span><div><b data-i18n="s1t">Регистрация на BingX</b><span data-i18n="s1d">По ссылке выше (или код вручную) — без этого бесплатной сборки нет.</span></div></li>
       <li><span class="idx">02→</span><div><b data-i18n="s2t">Депозит и API-ключ</b><span data-i18n="s2d">Ключ с правами «чтение + фьючерсы», право вывода — выключить. Ключи остаются у тебя.</span></div></li>
-      <li><span class="idx">03→</span><div><b data-i18n="s3t">Скачивание и установка</b><span data-i18n="s3d">Приложение само читает UID по твоим API-ключам. После регистрации по ссылке установи программу и напиши владельцу — он активирует твой UID (присылать его не нужно). Обычно это минуты; если программа уже запущена, она подхватит активацию в течение часа или после перезапуска.</span></div></li>
-      <li><span class="idx">04→</span><div><b data-i18n="s4t">Запуск</b><span data-i18n="s4d">Вставил ключи → нажал старт. Агент сам греет историю, ставит стопы и тейки на бирже, ведёт корзину.</span></div></li>
+      <li><span class="idx">03→</span><div><b data-i18n="s3t">Скачивание и установка</b><span data-i18n="s3d">Приложение само читает UID по твоим API-ключам. После регистрации по ссылке установи программу — активация подтянется автоматически, обычно в течение часа. Присылать UID и писать никому не нужно; если программа уже запущена, она подхватит активацию сама.</span></div></li>
+      <li><span class="idx">04→</span><div><b data-i18n="s4t">Запуск</b><span data-i18n="s4d">Вставил ключи → нажал старт. Агент сам скачает историю, поставит стопы и тейки на бирже, начнёт вести корзину.</span></div></li>
     </ol>
     <div class="dlRows">
       <div class="dlRow">
@@ -518,7 +518,7 @@
     </details>
     <details>
       <summary data-i18n="q7">Как я докажу, что зарегистрировался по ссылке, и как активируется программа?</summary>
-      <p data-i18n="a7">Код приглашения — один раз при регистрации. Дальше: установи программу и напиши владельцу, что готов начинать — он активирует твой UID. Присылать UID не нужно, приложение читает его само. Если программа уже запущена, активация подтянется в течение часа или после перезапуска. Telegram — только для связи: для работы программы аккаунт в нём не обязателен.</p>
+      <p data-i18n="a7">Код приглашения — один раз при регистрации. Дальше всё автоматически: приложение само читает UID твоего API-ключа, а после регистрации по ссылке UID попадает в список активации — обычно в течение часа. Присылать UID и писать не нужно. Telegram — только для связи: для работы программы аккаунт в нём не обязателен.</p>
     </details>
     <details>
       <summary data-i18n="q8">Боюсь запускать чужие файлы. Чем ты это решаешь?</summary>
@@ -577,11 +577,11 @@
       howTitle: 'How it works',
       s1t: 'BingX signup', s1d: 'Via the link above (or the code manually) — otherwise there is no free build.',
       s2t: 'Deposit and API key', s2d: 'A key with "read + futures" permissions, withdrawal disabled. The keys stay yours.',
-      s3t: 'Download & install', s3d: 'The app reads the UID from your API key itself. After signing up via the link, install the app and message the owner — they activate your UID (there is no UID to send). It usually takes minutes; if the app is already running, it picks up the activation within an hour or after a restart.',
+      s3t: 'Download & install', s3d: 'The app reads the UID from your API key itself. After signing up via the link, install the app — activation arrives automatically, usually within an hour. There is no UID to send and nobody to message; if the app is already running, it picks up the activation on its own.',
       dlSetup: 'Download the Windows build (Setup)',
       dlPortable: 'Portable version (zip, no installation)',
       dlTrust: 'If you want, verify the SHA-256 with a one-line PowerShell command and open the VirusTotal report for the hash — all hashes and links are in <a href="https://github.com/ValeryMatsiukevich/TrimaxionAgent/blob/main/SECURITY.md" style="color:var(--accent)">SECURITY.md</a>.',
-      s4t: 'Launch', s4d: 'Paste the keys → press start. The agent warms up history, places stops and take-profits on the exchange, manages the basket.',
+      s4t: 'Launch', s4d: 'Paste the keys → press start. The agent downloads history, places stops and take-profits on the exchange, and starts managing the basket.',
       whatTitle: 'What is inside',
       f1t: 'Local, not "cloud"', f1d: 'The program runs on your Windows PC. No middleman servers: keys go nowhere except the exchange API itself.',
       f2t: 'Stops and targets live on the exchange', f2d: 'SL/TP are placed as orders on BingX — they trigger even if you close the program.',
@@ -617,7 +617,7 @@
       q6: 'What about Linux / Mac / phone?',
       a6: 'Windows PC only for now. The phone agent is a separate project.',
       q7: 'How do I prove I signed up via the link, and how does the program activate?',
-      a7: "The invite code — once at signup. After that: install the app and message the owner that you are ready to start — they activate your UID. There is no UID to send, the app reads it itself. If the app is already running, activation arrives within an hour or after a restart. Telegram is only for contact: a Telegram account is not required for the app to work.",
+      a7: "The invite code — once at signup. After that it is automatic: the app reads the UID of your API key itself, and after sign-up via the link the UID enters the activation list — usually within an hour. There is no UID to send and nobody to message. Telegram is only for contact: a Telegram account is not required for the app to work.",
       q8: 'Afraid of running unknown files? How do you address that?',
       a8: 'By making the files verifiable before you run them. SHA-256 checksums for the Setup and the portable zip are published in SECURITY.md — you can verify the hash with a one-line PowerShell command. Every release is scanned on VirusTotal: the per-hash report link sits in SECURITY.md and in the release notes, so 70+ engines are visible before you download. The portable build needs no installer at all: unzip and run. Keys go only to the exchange API, and withdrawal must be disabled on the key. If you want to check the keys beforehand, the release also has an optional open checker (the checker folder in the repository), but activation does not need it.',
       riskTitle: 'Risks',
