@@ -119,8 +119,8 @@ try {
     Write-Host '  Чтение + Perpetual Futures ... OK (проверено запросами выше)'
     Write-Host '  Вывод средств ............... должен быть ВЫКЛЮЧЕН — проверьте настройки ключа на BingX'
     Write-Host ''
-    Write-Host 'UID получен. Пришлите владельцу эту строку:'
-    Write-Host ('  UID ' + $uidText)
+    Write-Host 'UID получен. Для активации присылать его не нужно: приложение читает UID само.'
+    Write-Host ('  UID ' + $uidText + '  (только для проверки ключей/поддержки)')
     Pause-End
     exit 0
 } catch {
