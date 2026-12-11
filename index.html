@@ -162,6 +162,7 @@
     font-family: var(--font-mono); font-size: 11px; color: var(--faint); margin-bottom: 6px;
   }
   .heroCurveCap b { color: var(--ok); font-size: 15px; }
+  .curveUpdated { font-size: 10.5px; color: var(--faint); white-space: nowrap; }
   .curveHolder svg { width: 100%; height: auto; display: block; }
   .curveHolder text { font-family: var(--font-mono); font-size: 11px; fill: var(--faint); }
   .curveHolder .curveLine { fill: none; stroke: var(--text); stroke-width: 1.6; }
@@ -311,12 +312,13 @@
     </div>
     <div class="heroCurve" id="curve">
       <div class="heroCurveCap">
-        <span data-i18n="curveCap">симуляция 2026 + живая книга · доходность от старта, %</span>
+        <span data-i18n="curveCap">симуляция 2026 + реальные сделки · доходность от старта, %</span>
+        <span id="curveUpdated" class="curveUpdated" aria-live="polite"></span>
       </div>
-      <div id="curveSvg" class="curveHolder" role="img" data-i18n-aria="curveAria" aria-label="Кривая доходности 2026: симуляция и живая книга, проценты от старта"></div>
+      <div id="curveSvg" class="curveHolder" role="img" data-i18n-aria="curveAria" aria-label="Кривая доходности 2026: симуляция и реальные сделки на счёте, проценты от старта"></div>
       <p class="micro" data-i18n="curveNote" style="margin:6px 2px 4px">
-        До 20.11 — приборный прогон текущей конфигурации на истории года (СИМУЛЯЦИЯ, не живая
-        торговля), дальше — живые результаты книги (обновляются ежедневно).
+        С 01.01 по 20.11 — приборный прогон текущей конфигурации на истории года (СИМУЛЯЦИЯ, не живая
+        торговля), с 21.11 — реальные сделки на реальном счёте (обновляются ежедневно).
         Не обещание доходности.
       </p>
     </div>
@@ -327,7 +329,7 @@
     <ol class="steps">
       <li><span class="idx">01→</span><div><b data-i18n="s1t">Регистрация на BingX</b><span data-i18n="s1d">По ссылке выше (или код вручную) — без этого бесплатной сборки нет.</span></div></li>
       <li><span class="idx">02→</span><div><b data-i18n="s2t">Депозит и API-ключ</b><span data-i18n="s2d">Ключ с правами «чтение + фьючерсы», право вывода — выключить. Ключи остаются у тебя.</span></div></li>
-      <li><span class="idx">03→</span><div><b data-i18n="s3t">Скачивание и установка</b><span data-i18n="s3d">Приложение само читает UID по твоим API-ключам. После регистрации по ссылке установи программу и напиши владельцу — он активирует твой UID (присылать его не нужно). Обычно это минуты; если программа уже запущена, она подхватит активацию в течение 6 часов или после перезапуска.</span></div></li>
+      <li><span class="idx">03→</span><div><b data-i18n="s3t">Скачивание и установка</b><span data-i18n="s3d">Приложение само читает UID по твоим API-ключам. После регистрации по ссылке установи программу и напиши владельцу — он активирует твой UID (присылать его не нужно). Обычно это минуты; если программа уже запущена, она подхватит активацию в течение часа или после перезапуска.</span></div></li>
       <li><span class="idx">04→</span><div><b data-i18n="s4t">Запуск</b><span data-i18n="s4d">Вставил ключи → нажал старт. Агент сам греет историю, ставит стопы и тейки на бирже, ведёт корзину.</span></div></li>
     </ol>
     <div class="dlRows">
@@ -343,7 +345,7 @@
       </div>
     </div>
     <p class="micro" data-i18n="dlTrust" style="margin:10px 0 0">
-      Перед запуском сверьте SHA-256 одной строкой в PowerShell и откройте отчёт VirusTotal по хэшу —
+      Если хотите, сверьте SHA-256 одной строкой в PowerShell и откройте отчёт VirusTotal по хэшу —
       все хэши и ссылки в <a href="https://github.com/ValeryMatsiukevich/TrimaxionAgent/blob/main/SECURITY.md" style="color:var(--accent)">SECURITY.md</a>.
     </p>
   </section>
@@ -371,7 +373,7 @@
       <li><span class="idx">01→</span><div><b data-i18n="man1t">Ручная сделка в два клика</b><span data-i18n="man1d">Вкладка «Графики»: BUY / SELL, а маржа, плечо, номинал и риск считаются ДО отправки — видно, сколько денег уйдёт со счёта и где будет стоп. SL и TP уходят на биржу тем же нажатием, а не «потом руками».</span></div></li>
       <li><span class="idx">02→</span><div><b data-i18n="man2t">Руки и робот не мешают друг другу</b><span data-i18n="man2d">Ручную позицию контур не закрывает, не переносит и не трогает её уровни: она помечена «ручная» и стоит в общем списке рядом со столами. Закрытие и уровни — только ваше решение.</span></div></li>
       <li><span class="idx">03→</span><div><b data-i18n="man3t">Можно вообще без робота</b><span data-i18n="man3d">Не армить столы и не запускать сканер: остаётся терминал — графики, каналы, метки пробоев, калькулятор размера и постановка стопа/тейка ордерами на бирже. Ключ тот же, счёт тот же.</span></div></li>
-      <li><span class="idx">04→</span><div><b data-i18n="man4t">Один счёт — один хозяин</b><span data-i18n="man4d">Пока робот ведёт столы, он не трогает ручные входы — сопровождение, перенос уровней и закрытие остаются за вами. Это намеренно: две программы на одной позиции спорят ордерами.</span></div></li>
+      <li><span class="idx">04→</span><div><b data-i18n="man4t">Один счёт — один хозяин</b><span data-i18n="man4d">Пока робот ведёт столы, он не трогает ручные входы — сопровождение, перенос уровней и закрытие остаются за вами. Это намеренно: две программы на одной позиции мешали бы друг другу.</span></div></li>
     </ol>
   </section>
 
@@ -436,12 +438,12 @@
   <section id="num" aria-labelledby="h2num">
     <div class="secHead"><span class="secIdx">05 /</span><h2 id="h2num" data-i18n="numTitle">Честные цифры</h2></div>
     <p class="micro" data-i18n="numNote" style="margin:-8px 0 14px">
-      Технические метрики прогона: симуляция на истории 2026 года плюс живая книга.
+      Технические метрики прогона: симуляция на истории 2026 года плюс реальные сделки на счёте.
       Симуляции и исторические тесты не гарантируют результатов в будущем.
     </p>
     <div class="numGrid">
       <div class="numCell"><div class="num">1–2%</div><div class="numLabel" data-i18n="n0">счёта — риск на одну сделку: жёсткий стоп, короткий тейк</div></div>
-      <div class="numCell"><div class="num" id="maxDd">−25%</div><div class="numLabel" data-i18n="n1">максимальная просадка от пика за весь прогон (симуляция + живая книга)</div></div>
+      <div class="numCell"><div class="num" id="maxDd">−25%</div><div class="numLabel" data-i18n="n1">максимальная просадка от пика за весь прогон (симуляция + реальные сделки)</div></div>
       <div class="numCell"><div class="num" id="testDays">336</div><div class="numLabel" data-i18n="n7">дней непрерывного теста одной конфигурации, без переписывания истории</div></div>
       <div class="numCell"><div class="num">24/7</div><div class="numLabel" data-i18n="n2">агент сканирует рынок и ведёт позиции, пока включён ПК</div></div>
       <div class="numCell"><div class="num">170+</div><div class="numLabel" data-i18n="n4">пар сканируются круглосуточно, вход по готовому сигналу</div></div>
@@ -516,11 +518,11 @@
     </details>
     <details>
       <summary data-i18n="q7">Как я докажу, что зарегистрировался по ссылке, и как активируется программа?</summary>
-      <p data-i18n="a7">Код приглашения — один раз при регистрации. Дальше: установи программу и напиши владельцу, что готов начинать — он активирует твой UID. Присылать UID не нужно, приложение читает его само. Если программа уже запущена, активация подтянется в течение 6 часов или после перезапуска. Telegram — только для связи: для работы программы аккаунт в нём не обязателен.</p>
+      <p data-i18n="a7">Код приглашения — один раз при регистрации. Дальше: установи программу и напиши владельцу, что готов начинать — он активирует твой UID. Присылать UID не нужно, приложение читает его само. Если программа уже запущена, активация подтянется в течение часа или после перезапуска. Telegram — только для связи: для работы программы аккаунт в нём не обязателен.</p>
     </details>
     <details>
       <summary data-i18n="q8">Боюсь запускать чужие файлы. Чем ты это решаешь?</summary>
-      <p data-i18n="a8">Тем, что файлы можно проверить до запуска. Для Setup и портативного zip в репозитории опубликованы SHA-256 (SECURITY.md) — сверь хэш одной строкой в PowerShell. Каждый релиз прогоняется через VirusTotal: ссылка на отчёт по хэшу файла — в SECURITY.md и в описании релиза, 70+ антивирусов видны до скачивания. Портативная версия вообще без установщика: распаковал в папку и запустил. Ключи уходят только на API биржи; вывод по ключу обязан быть выключен. Если хочется проверить ключи до запуска — в релизе есть необязательная открытая проверялка (папка checker в репозитории), но для активации она не нужна.</p>
+      <p data-i18n="a8">Тем, что файлы можно проверить до запуска. Для Setup и портативного zip в репозитории опубликованы SHA-256 (SECURITY.md) — можешь сверить хэш одной строкой в PowerShell. Каждый релиз прогоняется через VirusTotal: ссылка на отчёт по хэшу файла — в SECURITY.md и в описании релиза, 70+ антивирусов видны до скачивания. Портативная версия вообще без установщика: распаковал в папку и запустил. Ключи уходят только на API биржи; вывод по ключу обязан быть выключен. Если хочется проверить ключи до запуска — в релизе есть необязательная открытая проверялка (папка checker в репозитории), но для активации она не нужна.</p>
     </details>
   </section>
 
@@ -569,16 +571,16 @@
       cta2: 'How it works',
       microUnderCta: 'Signing up via the link is the only condition. The invite code can also be entered manually.',
       alignedNote: 'The exchange pays me a commission on the invited users\' trading volume — not a share of your profit, not a cut of your losses. So my interest is simple: your account should live long and stay in profit — a losing account gets closed, and the fees stop.',
-      curveCap: '2026 simulation + live book · return since start, %',
-      curveNote: 'Until Nov 20 — an instrument run of the current configuration over the year\'s history (a SIMULATION, not live trading), after that — the live book\'s real results (updated daily). Not a promise of returns.',
-      curveAria: 'Return curve 2026: simulation and live book, percent since start',
+      curveCap: '2026 simulation + real trades · return since start, %',
+      curveNote: 'From Jan 1 to Nov 20 — an instrument run of the current configuration over the year\'s history (a SIMULATION, not live trading); from Nov 21 — real trades on the live account (updated daily). Not a promise of returns.',
+      curveAria: 'Return curve 2026: simulation and real trades on the live account, percent since start',
       howTitle: 'How it works',
       s1t: 'BingX signup', s1d: 'Via the link above (or the code manually) — otherwise there is no free build.',
       s2t: 'Deposit and API key', s2d: 'A key with "read + futures" permissions, withdrawal disabled. The keys stay yours.',
-      s3t: 'Download & install', s3d: 'The app reads the UID from your API key itself. After signing up via the link, install the app and message the owner — they activate your UID (there is no UID to send). It usually takes minutes; if the app is already running, it picks up the activation within 6 hours or after a restart.',
+      s3t: 'Download & install', s3d: 'The app reads the UID from your API key itself. After signing up via the link, install the app and message the owner — they activate your UID (there is no UID to send). It usually takes minutes; if the app is already running, it picks up the activation within an hour or after a restart.',
       dlSetup: 'Download the Windows build (Setup)',
       dlPortable: 'Portable version (zip, no installation)',
-      dlTrust: 'Before running, verify the SHA-256 with a one-line PowerShell command and open the VirusTotal report for the hash — all hashes and links are in <a href="https://github.com/ValeryMatsiukevich/TrimaxionAgent/blob/main/SECURITY.md" style="color:var(--accent)">SECURITY.md</a>.',
+      dlTrust: 'If you want, verify the SHA-256 with a one-line PowerShell command and open the VirusTotal report for the hash — all hashes and links are in <a href="https://github.com/ValeryMatsiukevich/TrimaxionAgent/blob/main/SECURITY.md" style="color:var(--accent)">SECURITY.md</a>.',
       s4t: 'Launch', s4d: 'Paste the keys → press start. The agent warms up history, places stops and take-profits on the exchange, manages the basket.',
       whatTitle: 'What is inside',
       f1t: 'Local, not "cloud"', f1d: 'The program runs on your Windows PC. No middleman servers: keys go nowhere except the exchange API itself.',
@@ -588,8 +590,8 @@
       f5t: 'Key without withdrawal rights', f5d: 'Money stays in your account. The key physically cannot withdraw — only trade.',
       f6t: 'One owner of the account', f6d: 'The agent holds a "lease" on the order book: no double order placement, one process — one writer.',
       numTitle: 'Honest numbers',
-      numNote: 'Technical metrics of the run: a simulation over the 2026 history plus the live book. Simulations and historical tests do not guarantee future results.',
-      n1: 'maximum peak-to-trough drawdown over the whole run (simulation + live book)',
+      numNote: 'Technical metrics of the run: a simulation over the 2026 history plus real trades on the live account. Simulations and historical tests do not guarantee future results.',
+      n1: 'maximum peak-to-trough drawdown over the whole run (simulation + real trades)',
       n8: 'Sharpe ratio on the daily returns of the same run (risk-free rate zero)',
       n9: 'profit factor: gross profit / gross loss over the instrument run (2,351 trades)',
       n7: 'days of a continuous test of one configuration, no history rewriting',
@@ -615,9 +617,9 @@
       q6: 'What about Linux / Mac / phone?',
       a6: 'Windows PC only for now. The phone agent is a separate project.',
       q7: 'How do I prove I signed up via the link, and how does the program activate?',
-      a7: "The invite code — once at signup. After that: install the app and message the owner that you are ready to start — they activate your UID. There is no UID to send, the app reads it itself. If the app is already running, activation arrives within 6 hours or after a restart. Telegram is only for contact: a Telegram account is not required for the app to work.",
+      a7: "The invite code — once at signup. After that: install the app and message the owner that you are ready to start — they activate your UID. There is no UID to send, the app reads it itself. If the app is already running, activation arrives within an hour or after a restart. Telegram is only for contact: a Telegram account is not required for the app to work.",
       q8: 'Afraid of running unknown files? How do you address that?',
-      a8: 'By making the files verifiable before you run them. SHA-256 checksums for the Setup and the portable zip are published in SECURITY.md — verify the hash with a one-line PowerShell command. Every release is scanned on VirusTotal: the per-hash report link sits in SECURITY.md and in the release notes, so 70+ engines are visible before you download. The portable build needs no installer at all: unzip and run. Keys go only to the exchange API, and withdrawal must be disabled on the key. If you want to check the keys beforehand, the release also has an optional open checker (the checker folder in the repository), but activation does not need it.',
+      a8: 'By making the files verifiable before you run them. SHA-256 checksums for the Setup and the portable zip are published in SECURITY.md — you can verify the hash with a one-line PowerShell command. Every release is scanned on VirusTotal: the per-hash report link sits in SECURITY.md and in the release notes, so 70+ engines are visible before you download. The portable build needs no installer at all: unzip and run. Keys go only to the exchange API, and withdrawal must be disabled on the key. If you want to check the keys beforehand, the release also has an optional open checker (the checker folder in the repository), but activation does not need it.',
       riskTitle: 'Risks',
       riskText: 'Leveraged futures trading is high-risk activity. Total loss of the account balance is possible. Past performance does not guarantee future returns. The program is a tool, not investment advice. You are responsible for your keys, your deposit and your decision to start.',
       safeTitle: 'Optional extra precautions',
@@ -638,7 +640,7 @@
       man3t: 'You can skip the bot completely',
       man3d: 'Do not arm the desks and do not start the scanner: what remains is a terminal — charts, channels, breakout marks, the size calculator and stop/target orders placed on the exchange. Same key, same account.',
       man4t: 'One account, one owner',
-      man4d: 'While the bot runs the desks it does not touch manual entries — management, level moves and closing stay with you. That is deliberate: two programs on one position fight over orders.',
+      man4d: 'While the bot runs the desks it does not touch manual entries — management, level moves and closing stay with you. That is deliberate: two programs on one position would get in each other\'s way.',
       scrTitle: 'Screens of the program',
       scrIntro: 'Screenshots from the working account, December 2026. Money amounts in the frames are hidden — on your account they will be your own. They show the interface and the logic, not a promise of results. Click a shot to open it large.',
       sc1t: 'Overview — the closed book',
@@ -681,6 +683,7 @@
       }
     });
     if (typeof renderCurve === 'function' && typeof CURVE !== 'undefined') renderCurve(); // SVG-подписи («старт», оси) тоже переводим
+    if (typeof updateCurveUpdatedLabel === 'function') updateCurveUpdatedLabel();
     document.getElementById('langRu').setAttribute('aria-pressed', String(ru));
     document.getElementById('langEn').setAttribute('aria-pressed', String(!ru));
     try { localStorage.setItem('tmx-landing-lang', ru ? 'ru' : 'en'); } catch (e) { /* приватный режим */ }
@@ -716,7 +719,7 @@
   // и ежедневный results-publisher). Слой ПРИБОРА — на витрине живёт ТОЛЬКО с пометкой «симуляция»
   // (правило слоёв чисел). ЦИФРА «+N%» и подпись берутся ИЗ CURVE при рендере — не хардкодятся,
   // иначе каждый день публикации делал бы статистику устаревшей.
-  /* Обновление кривой: node scripts/update-landing-curve.mjs (симуляция b26 + живая книга) */
+  /* Обновление кривой: node scripts/update-landing-curve.mjs (симуляция b26 + реальные сделки) */
   /* CURVE:BEGIN */ /* units:usd */
   var CURVE = [
     [20456,100],[20458,98.36],[20459,99.18],[20460,104.27],[20461,101.58],[20462,102.44],[20462,99.53],[20463,99.38],[20464,102.11],[20465,101.73],
@@ -748,6 +751,46 @@
     [20791,1222.39],[20792,1234.04],
   ]
   /* CURVE:END */;
+  // Живая часть: results.json из корня публичного репо (results-publisher обновляет ежедневно).
+  // Лендинг дорисовывает её поверх запечённой симуляции; дата обновления — рядом с подписью.
+  var LIVE_FROM_DAY = 20779; // 2026-11-21 UTC
+  var curveUpdatedDay = CURVE.length ? CURVE[CURVE.length - 1][0] : null;
+  var curveUpdatedIso = '';
+  function formatCurveDate(day, iso) {
+    var d = null;
+    if (iso) {
+      var t = Date.parse(iso);
+      if (isFinite(t)) d = new Date(t);
+    }
+    if (!d && typeof day === 'number' && isFinite(day)) d = new Date(day * 86400000);
+    if (!d || !isFinite(d.getTime())) return '—';
+    var dd = String(d.getUTCDate()).padStart(2, '0');
+    var mm = String(d.getUTCMonth() + 1).padStart(2, '0');
+    return dd + '.' + mm + '.' + d.getUTCFullYear();
+  }
+  function updateCurveUpdatedLabel() {
+    var el = document.getElementById('curveUpdated');
+    if (!el) return;
+    var isEn = document.documentElement.lang === 'en';
+    el.textContent = (isEn ? 'updated ' : 'обновлено ') + formatCurveDate(curveUpdatedDay, curveUpdatedIso);
+  }
+  function mergeLiveResults(json) {
+    if (!json || !Array.isArray(json.points) || json.points.length === 0) return false;
+    var live = json.points.filter(function (p) {
+      return Array.isArray(p) && p.length >= 2 && isFinite(p[0]) && isFinite(p[1]);
+    });
+    if (live.length === 0) return false;
+    var lastFetched = live[live.length - 1][0];
+    var currentLast = CURVE.length ? CURVE[CURVE.length - 1][0] : 0;
+    if (lastFetched < currentLast) return false; // кэш не откатывает кривую
+    var sim = CURVE.filter(function (p) { return p[0] < LIVE_FROM_DAY; });
+    CURVE = sim.concat(live);
+    curveUpdatedDay = lastFetched;
+    curveUpdatedIso = typeof json.updatedAt === 'string' ? json.updatedAt : '';
+    renderCurve();
+    updateCurveUpdatedLabel();
+    return true;
+  }
   function fmtNum(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
   function renderCurve() {
     var holder = document.getElementById('curveSvg');
@@ -820,7 +863,7 @@
     var daysEl = document.getElementById('testDays');
     if (daysEl) daysEl.textContent = fmtNum(days);
     // PF 1.25 — из trades-b26.jsonl (2351 сделка): Σ pnlUsdt>0 / |Σ pnlUsdt<0|.
-    // Это приборный слой за 305 дней; живая книга за 30 дней даёт 1.77 — не смешивать окна.
+    // Это приборный слой за 305 дней; реальные сделки за 30 дней дают 1.77 — не смешивать окна.
     // Шарп по дневным доходностям того же ряда (rf = 0, ×√365). Дубли дня в CURVE
     // (два апдейта за сутки) схлопываем в последнюю точку, пропуски дней (нет сделок)
     // заполняем последним известным значением — такой день даёт доходность 0, как в Обзоре.
@@ -846,6 +889,15 @@
     if (shEl) shEl.textContent = sd > 0 ? (mu / sd * Math.sqrt(365)).toFixed(1) : '—';
   }
   renderCurve();
+  updateCurveUpdatedLabel();
+  // Дорисовка живой части кривой без переиздания страницы: results.json в корне публичного
+  // репо обновляется results-publisher ежедневно (raw.githubusercontent.com отдаёт CORS `*`).
+  try {
+    fetch('https://raw.githubusercontent.com/ValeryMatsiukevich/TrimaxionAgent/main/results.json', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { if (j) mergeLiveResults(j); })
+      .catch(function () { /* офлайн — остаётся запечённая кривая */ });
+  } catch (e) { /* старый браузер */ }
 
   // ── Интро + шторм: кораблик залетает, редкие молнии бьют фоном (дух splash.html) ──
   var reduced = false;
