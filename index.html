@@ -317,8 +317,8 @@
       </div>
       <div id="curveSvg" class="curveHolder" role="img" data-i18n-aria="curveAria" aria-label="Кривая доходности 2026: симуляция и реальные сделки на счёте, проценты от старта"></div>
       <p class="micro" data-i18n="curveNote" style="margin:6px 2px 4px">
-        С 01.01 по 20.11 — приборный прогон текущей конфигурации на истории года (СИМУЛЯЦИЯ, не живая
-        торговля), с 21.11 — реальные сделки на реальном счёте (обновляются ежедневно).
+        С 01.01 по 11.11 — приборный прогон текущей конфигурации на истории года (СИМУЛЯЦИЯ, не живая
+        торговля), с 12.11 — реальные сделки текущей версии. Реальный счёт торгует с 26.04.2026.
         Не обещание доходности.
       </p>
     </div>
@@ -572,7 +572,7 @@
       microUnderCta: 'Signing up via the link is the only condition. The invite code can also be entered manually.',
       alignedNote: 'The exchange pays me a commission on the invited users\' trading volume — not a share of your profit, not a cut of your losses. So my interest is simple: your account should live long and stay in profit — a losing account gets closed, and the fees stop.',
       curveCap: '2026 simulation + real trades · return since start, %',
-      curveNote: 'From Jan 1 to Nov 20 — an instrument run of the current configuration over the year\'s history (a SIMULATION, not live trading); from Nov 21 — real trades on the live account (updated daily). Not a promise of returns.',
+      curveNote: 'From Jan 1 to Nov 11 — an instrument run of the current configuration over the year\'s history (a SIMULATION, not live trading); from Nov 12 — real trades of the current version. The real account has traded since Apr 26, 2026. Not a promise of returns.',
       curveAria: 'Return curve 2026: simulation and real trades on the live account, percent since start',
       howTitle: 'How it works',
       s1t: 'BingX signup', s1d: 'Via the link above (or the code manually) — otherwise there is no free build.',
@@ -746,14 +746,13 @@
     [20721,679.58],[20722,723.18],[20723,739.53],[20725,771.09],[20725,712.84],[20727,729.07],[20728,739.76],[20731,712.44],[20732,715.31],[20733,694.27],
     [20735,685.78],[20738,721.27],[20739,719.51],[20741,733.71],[20742,747.71],[20743,764.24],[20744,812.42],[20745,819.04],[20746,852.91],[20746,863.4],
     [20747,875.36],[20748,897.13],[20749,856.91],[20751,874.31],[20752,845.18],[20752,854.38],[20753,839.53],[20756,836.96],[20757,864.24],[20758,874.64],
-    [20759,876.51],[20759,907.82],[20760,937.07],[20761,935.13],[20767,898.33],[20768,889.29],[20770,893.02],[20776,916.62],[20779,975.34],[20780,985.7],
-    [20781,1036.2],[20782,979.83],[20783,979.73],[20784,988.46],[20785,997.89],[20786,1009.75],[20787,1009.75],[20788,1009.75],[20789,1040.64],[20790,1129.67],
-    [20791,1222.39],[20792,1234.04],
+    [20759,876.51],[20759,907.82],[20760,937.07],[20761,935.13],[20767,898.33],[20768,889.29],[20769,884.04],[20770,864.74],[20771,890.21],[20772,890.21],
+    [20773,890.21],[20774,863.78],[20775,879.16],[20776,930.32],[20777,981.18],[20778,981.18],
   ]
   /* CURVE:END */;
   // Живая часть: results.json из корня публичного репо (results-publisher обновляет ежедневно).
   // Лендинг дорисовывает её поверх запечённой симуляции; дата обновления — рядом с подписью.
-  var LIVE_FROM_DAY = 20779; // 2026-11-21 UTC
+  var LIVE_FROM_DAY = 20769; // 2026-11-12 UTC — начало реальных сделок текущей версии
   var curveUpdatedDay = CURVE.length ? CURVE[CURVE.length - 1][0] : null;
   var curveUpdatedIso = '';
   function formatCurveDate(day, iso) {
@@ -783,8 +782,11 @@
     var lastFetched = live[live.length - 1][0];
     var currentLast = CURVE.length ? CURVE[CURVE.length - 1][0] : 0;
     if (lastFetched < currentLast) return false; // кэш не откатывает кривую
-    var sim = CURVE.filter(function (p) { return p[0] < LIVE_FROM_DAY; });
-    CURVE = sim.concat(live);
+    // Запечённая симуляция + реальные 12.11–21.11 из базы; results.json начинается с 22.11.
+    // Сохраняем запечённое до первого дня ответа и дописываем хвост, а не заменяем весь live.
+    var firstFetched = live[0][0];
+    var baked = CURVE.filter(function (p) { return p[0] < firstFetched; });
+    CURVE = baked.concat(live);
     curveUpdatedDay = lastFetched;
     curveUpdatedIso = typeof json.updatedAt === 'string' ? json.updatedAt : '';
     renderCurve();
