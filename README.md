@@ -42,10 +42,9 @@ a single order-book writer, BingX bans over 24 hours, a guard check.
 1. Signing up on BingX via the author's invitation is the only condition for the free build.
 2. You create an API key: "read" + "futures trading" permissions, **withdrawal disabled**.
 3. At startup the app reads the UID of your API key itself. After signing up via the link,
-   install the app and message the owner — they activate your UID. There is no UID to send:
-   the app reads it itself. If the app is already running, activation arrives within an hour
-   or after a restart. Telegram is only for contact — you do not need a Telegram account for
-   the app to work.
+   install the app — activation arrives automatically, usually within an hour. There is no UID
+   to send and nobody to message. If the app is already running, it picks up the activation on
+   its own. Telegram is only for contact — you do not need a Telegram account for the app to work.
 4. The build installs into its own folder. If keys are missing, the app shows instructions with
    the exact `.env` path — keys are read only from there, never searched anywhere else.
 
