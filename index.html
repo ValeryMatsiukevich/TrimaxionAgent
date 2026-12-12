@@ -947,11 +947,20 @@
     var isEn = document.documentElement.lang === 'en';
     el.textContent = (isEn ? 'updated ' : 'обновлено ') + formatCurveDate(curveUpdatedDay, curveUpdatedIso);
   }
+  // ⚠ results.json приходит в долларах СТАРОЙ сим-базы ($981.18); запечённая кривая — в новой
+  // ($1829.17). Масштаб применяется к живому хвосту, иначе рантайм-мерж перекрывает пересчёт
+  // старыми числами и кривая «проваливается» на стыке (поймано с владельцем 12.12.2026).
+  // Блок переписывается scripts/update-landing-curve.mjs при каждом пересчёте сима — руками не надо.
+  /* RESULTS_SCALE:BEGIN */
+  var RESULTS_SCALE = 1829.17 / 981.18;
+  /* RESULTS_SCALE:END */
   function mergeLiveResults(json) {
     if (!json || !Array.isArray(json.points) || json.points.length === 0) return false;
-    var live = json.points.filter(function (p) {
-      return Array.isArray(p) && p.length >= 2 && isFinite(p[0]) && isFinite(p[1]);
-    });
+    var live = json.points
+      .filter(function (p) {
+        return Array.isArray(p) && p.length >= 2 && isFinite(p[0]) && isFinite(p[1]);
+      })
+      .map(function (p) { return [p[0], Math.round(p[1] * RESULTS_SCALE * 100) / 100]; });
     if (live.length === 0) return false;
     var lastFetched = live[live.length - 1][0];
     var currentLast = CURVE.length ? CURVE[CURVE.length - 1][0] : 0;
