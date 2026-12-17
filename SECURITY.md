@@ -1,11 +1,11 @@
 # Безопасность и проверка файлов / Security & verification
 
-Текущая сборка (Release `v4.3.1`):
+Текущая сборка (Release `v4.3.2`):
 
 | Файл | Размер | SHA-256 | VirusTotal |
 |---|---|---|---|
-| `Trimaxion-Agent-Setup.exe` | 102103 КБ | `2f15522bf39a9b05e65523bed12b3da9fab07a7016e302e0d8cb5a94d71a649a` | [отчёт](https://www.virustotal.com/gui/file/2f15522bf39a9b05e65523bed12b3da9fab07a7016e302e0d8cb5a94d71a649a) |
-| `Trimaxion-Agent-portable.zip` | 141753 КБ | `bdf593b4fba14dce8069e72025e45e293b11df37b6b61f16c1fa049b3c025054` | [отчёт](https://www.virustotal.com/gui/file/bdf593b4fba14dce8069e72025e45e293b11df37b6b61f16c1fa049b3c025054) |
+| `Trimaxion-Agent-Setup.exe` | 102104 КБ | `483d34d4e0fc48fa1b57dae8e4c0f0c917278404dfc0e057baec1c1e96deeb43` | [отчёт](https://www.virustotal.com/gui/file/483d34d4e0fc48fa1b57dae8e4c0f0c917278404dfc0e057baec1c1e96deeb43) |
+| `Trimaxion-Agent-portable.zip` | 141752 КБ | `1902c0669086d0ed6f2b33faa945ffae0ece3823da0f908415fbc7d79de4f55b` | [отчёт](https://www.virustotal.com/gui/file/1902c0669086d0ed6f2b33faa945ffae0ece3823da0f908415fbc7d79de4f55b) |
 | `trimaxion-checker.zip` | 6 КБ | `60cc70aa06c1673281e69dc57504165752888eb3aef7199deaf745f0e5750634` | [отчёт](https://www.virustotal.com/gui/file/60cc70aa06c1673281e69dc57504165752888eb3aef7199deaf745f0e5750634) (необязательная проверялка) |
 
 ## Как проверить (Windows)
