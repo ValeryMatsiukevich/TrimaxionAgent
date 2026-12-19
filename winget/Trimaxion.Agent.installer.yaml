@@ -12,6 +12,6 @@ InstallerSwitches:
 Installers:
   - Architecture: x64
     InstallerUrl: https://github.com/ValeryMatsiukevich/TrimaxionAgent/releases/download/v3.5.0/Trimaxion-Agent-Setup.exe
-    InstallerSha256: a83fb6b21c9d080d89499fddda7f6f7b3714c04bcc0edfdb32a0773f208ae23a
+    InstallerSha256: a0e18937087165fafa283ac8514ecd4c08a038b7493107529ace1f13acedd47f
 ManifestType: installer
 ManifestVersion: 1.6.0
