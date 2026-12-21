@@ -33,9 +33,8 @@ risky; past results do not guarantee future ones.
 Screenshots from the working account, December 2026, 30-day window. Money amounts in the frames
 are hidden — on your account they will be your own.
 
-Two more screens: [Scanner](img/ui-scanner-en.jpg) — the state of 172 symbols and why there is no
-entry yet; [Insights](img/ui-insights-en.jpg) — self-diagnostics:
-a single order-book writer, BingX bans over 24 hours, a guard check.
+One more screen: [Scanner](img/ui-scanner-en.jpg) — the state of 172 symbols and why there is no
+entry yet.
 
 ## How it works
 
@@ -68,6 +67,7 @@ desks and the scanner entirely — what remains is a terminal on the same accoun
 
 ## Links
 
+- Live journal (Telegram): https://t.me/TrimaxionAgent
 - Landing: https://valerymatsiukevich.github.io/TrimaxionAgent/
 - Release: https://github.com/ValeryMatsiukevich/TrimaxionAgent/releases/latest
 - Contact: support chat https://t.me/TrimaxionAgentChat · author https://t.me/Azvm9999
