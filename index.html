@@ -3,19 +3,24 @@
   Лендинг раздачи Trimaxion Agent (бесплатно за регистрацию по реферальной ссылке).
   Самодостаточный файл: без сборки, без внешних ассетов, хостинг — любая статика.
   Дизайн: «терминал как бренд» (design-skill, redesign 05.12.2026) — асимметричный
-  герой с кривой симуляции, моно-цифры, интро с корабликом и молниями (дух splash).
+  герой с кривой, моно-цифры, интро с корабликом и молниями (дух splash).
+  Перевёрстка 20.12.2026: «живой журнал + проверь сам» — главный CTA в Telegram-канал,
+  секция «Живой журнал» с проверяемыми свойствами, старт сборки ниже.
 
   ⚠ ПЕРЕД ПУБЛИКАЦИЕЙ ПРОВЕРИТЬ ВРУЧНУЮ:
   1. REFERRAL_URL — сверить с панелью BingX («Управление реферальным кодом», код 6SVLS6).
-  2. Числа «Честных цифр» и кривая — приборный прогон b26 от 20.11; обновить после нового замера.
+  2. Числа «Честных цифр» и кривая — приборный прогон b26; обновить после нового замера.
+  3. Публичные тексты — БЕЗ деталей алгоритма (гейты, пороги, внутренние параметры) и БЕЗ сумм USDT.
+  4. Скриншоты: старый ui-insights-*.jpg содержал внутренние подписи — снят с витрины 20.12.2026,
+     НЕ возвращать. Секция «Экраны» использует нейтральную HTML-карточку диагностики.
   Публикация — только по слову владельца (внешнее действие).
 -->
 <html lang="ru" data-zcode-design>
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Trimaxion Agent — бесплатный торговый агент для BingX</title>
-<meta name="description" content="Автоматический торговый агент для фьючерсов BingX. Работает локально на твоём ПК, ключи только твои. Бесплатно при регистрации по реферальной ссылке." />
+<title>Trimaxion Agent — торговый агент для BingX с живым журналом</title>
+<meta name="description" content="Автоматический торговый агент для фьючерсов BingX. Работает локально на твоём ПК, ключи только твои. Живой журнал сделок в открытом канале. Бесплатно при регистрации по реферальной ссылке." />
 <style>
   :root {
     /* Тюнинг-ручки дизайна (design-skill: values as custom properties) */
@@ -105,12 +110,16 @@
   .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
   .brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; font-size: 15px; letter-spacing: 0.2px; }
   .brandIcon { width: 26px; height: 26px; border-radius: 7px; object-fit: contain; }
+  .topRight { display: inline-flex; align-items: center; gap: 14px; }
+  .topLink { font-size: 13px; color: var(--muted); text-decoration: none; white-space: nowrap; }
+  .topLink:hover { color: var(--text); }
   .langToggle { display: inline-flex; border: 1px solid var(--border-strong); border-radius: 999px; overflow: hidden; }
   .langToggle button {
     appearance: none; border: 0; background: transparent; color: var(--muted);
     padding: 6px 14px; font-size: 13px; cursor: pointer; font-family: inherit;
   }
   .langToggle button[aria-pressed="true"] { background: rgba(96, 165, 250, 0.14); color: var(--text); }
+  @media (max-width: 520px) { .topLink { display: none; } }
 
   /* ── Летающая навигация ── */
   .flyNav {
@@ -137,10 +146,29 @@
   .lead { font-size: 15px; color: var(--muted); margin: 0 0 14px; max-width: 46ch; }
   .heroChips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; max-width: 50ch; }
   .heroChips span { font-size: 12px; color: var(--text); background: rgba(96,165,250,.10); border: 1px solid rgba(96,165,250,.28); border-radius: 999px; padding: 4px 10px; }
+  .livePillRow { margin: 0 0 14px; }
+  .livePill {
+    display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+    font-family: var(--font-mono); font-size: 12px; color: var(--text);
+    border: 1px solid rgba(52, 211, 153, 0.35); background: rgba(52, 211, 153, 0.08);
+    border-radius: 999px; padding: 5px 12px;
+  }
+  .livePill:hover { border-color: rgba(52, 211, 153, 0.6); }
+  .liveDot {
+    width: 8px; height: 8px; border-radius: 50%; background: var(--ok-soft);
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55); animation: livePulse 1.9s ease-out infinite;
+  }
+  @keyframes livePulse {
+    0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55); }
+    70% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+  }
+  @media (prefers-reduced-motion: reduce) { .liveDot { animation: none; } }
   .ctaRow { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
   .btn {
     display: inline-block; padding: 12px 22px; border-radius: 10px; text-decoration: none;
     font-weight: 600; font-size: 15px; transition: transform 90ms ease, background 120ms ease;
+    cursor: pointer;
   }
   .btn:active { transform: translateY(1px); }
   .btnPrimary { background: var(--accent); color: #0b0f17; }
@@ -177,6 +205,29 @@
   }
   .secIdx { font-family: var(--font-mono); font-size: 12px; color: var(--faint); }
   h2 { font-size: 20px; margin: 0; letter-spacing: -0.01em; }
+  .kicker { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); margin: 0 0 8px; font-weight: 600; }
+
+  /* ── 01 Живой журнал: слева «проверь сам», справа карточка канала ── */
+  .journalGrid { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: start; }
+  .journalLead { color: var(--muted); font-size: 15px; margin: 0 0 18px; max-width: 62ch; }
+  .proofList { border-top: 1px solid var(--border); }
+  .proofRow { display: grid; grid-template-columns: 34px 1fr; gap: 12px; padding: 12px 2px; border-bottom: 1px solid var(--border); font-size: 14px; }
+  .proofRow .idx { font-family: var(--font-mono); color: var(--accent); font-size: 13px; padding-top: 1px; }
+  .proofRow b { display: block; margin-bottom: 2px; font-size: 14px; }
+  .proofRow .d { color: var(--muted); }
+  .proofNote { margin: 16px 0 0; font-size: 13px; color: var(--muted); line-height: 1.55; border-left: 2px solid rgba(96, 165, 250, .55); background: rgba(96, 165, 250, .06); border-radius: 0 8px 8px 0; padding: 10px 14px; max-width: 72ch; }
+  .journalCard { background: var(--panel); border: 1px solid var(--border-strong); border-radius: 14px; padding: 18px; box-shadow: 0 24px 60px -34px rgba(0, 0, 0, 0.7); }
+  .jcHead { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .jcAvatar { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border-strong); background: #0b0f17; flex: 0 0 auto; }
+  .jcName { font-weight: 700; font-size: 15px; line-height: 1.25; }
+  .jcHandle { font-family: var(--font-mono); font-size: 12px; color: var(--faint); }
+  .jcBadge { margin-left: auto; font-family: var(--font-mono); font-size: 11px; color: var(--ok-soft); border: 1px solid rgba(52, 211, 153, .35); background: rgba(52, 211, 153, .07); border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+  .jcList { margin: 0 0 16px; padding: 0; list-style: none; }
+  .jcList li { display: grid; grid-template-columns: 14px 1fr; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13.5px; color: var(--muted); }
+  .jcList li:last-child { border-bottom: 0; }
+  .jcList .tick { color: var(--ok-soft); font-family: var(--font-mono); font-size: 12px; }
+  .journalCard .btn { display: block; width: 100%; text-align: center; }
+  .journalCard .micro { margin: 10px 2px 0; }
 
   /* Шаги воронки: строки лога запуска, не карточки */
   ol.steps { margin: 0; padding: 0; list-style: none; font-size: 14px; }
@@ -188,6 +239,8 @@
   ol.steps .idx { font-family: var(--font-mono); color: var(--accent); font-size: 13px; padding-top: 1px; }
   ol.steps b { display: block; margin-bottom: 2px; font-size: 14px; }
   ol.steps div { color: var(--muted); }
+  .startCta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 16px 0 2px; }
+  .startCta .micro { max-width: 44ch; line-height: 1.45; }
 
   /* Что внутри: две колонки hairline-строк, без карточек */
   .featGrid { display: grid; grid-template-columns: 1fr; }
@@ -218,7 +271,7 @@
     .numCell:nth-child(2n) { border-right: 0; }
     .numCell:nth-child(-n + 3) { border-top: 1px solid var(--border); }
     .numCell:nth-child(-n + 2) { border-top: 0; }
-    /* 8 пунктов навигации должны влезать в 390px без прокрутки */
+    /* пункты навигации должны влезать в 390px без прокрутки (или скроллятся по горизонтали) */
     .flyNav a { padding: 5px 7px; font-size: 11px; }
     .flyNav { gap: 0; }
   }
@@ -233,6 +286,19 @@
   .shot figcaption { padding: 12px 14px 14px; font-size: 13px; line-height: 1.5; color: var(--muted); }
   .shot figcaption b { display: block; margin-bottom: 3px; font-size: 14.5px; font-weight: 600; color: var(--text); }
   .shot figcaption span { display: block; }
+  /* Нейтральная HTML-карточка диагностики вместо старого скриншота Инсайтов (20.12.2026) */
+  .shotDiag { display: flex; flex-direction: column; }
+  .diagWrap { flex: 1; padding: 16px 16px 6px; font-size: 13px; }
+  .diagHead { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 4px; }
+  .diagHead b { font-size: 14px; }
+  .diagSub { font-family: var(--font-mono); font-size: 11px; color: var(--faint); }
+  .diagRow { display: grid; grid-template-columns: 46px 1fr; gap: 10px; align-items: start; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .diagRow:last-child { border-bottom: 0; }
+  .diagTag { font-family: var(--font-mono); font-size: 10.5px; text-align: center; border-radius: 999px; padding: 2px 0; border: 1px solid var(--border-strong); color: var(--muted); }
+  .diagTag.ok { color: var(--ok-soft); border-color: rgba(52, 211, 153, .35); background: rgba(52, 211, 153, .07); }
+  .diagTag.info { color: var(--accent); border-color: rgba(96, 165, 250, .35); background: rgba(96, 165, 250, .07); }
+  .diagRow b { display: block; font-size: 13px; font-weight: 600; }
+  .diagRow span.d { display: block; color: var(--muted); font-size: 12.5px; line-height: 1.45; }
 
   details { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 11px 16px; margin-bottom: 8px; }
   summary { cursor: pointer; font-weight: 600; font-size: 14px; }
@@ -245,9 +311,10 @@
   a { color: var(--accent); }
   code.kbd { background: var(--raised); border: 1px solid var(--border-strong); border-radius: 6px; padding: 1px 7px; font-size: 12px; font-family: var(--font-mono); }
 
-  /* Десктоп: герой в две колонки, фичи в две */
+  /* Десктоп: герой в две колонки, фичи в две, журнал в две */
   @media (min-width: 980px) {
     .hero { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px; }
+    .journalGrid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 36px; }
     .featGrid { grid-template-columns: 1fr 1fr; column-gap: 36px; }
     .shotGrid { grid-template-columns: 1fr 1fr; }
   }
@@ -265,20 +332,23 @@
 <div class="wrap">
   <div class="topbar">
     <span class="brand"><img class="brandIcon" src="./trimaxion.png" alt="Логотип Trimaxion" width="26" height="26" /><span data-i18n="brand">Trimaxion Agent</span></span>
-    <div class="langToggle" role="group" aria-label="Language">
-      <button type="button" id="langRu" aria-pressed="true">RU</button>
-      <button type="button" id="langEn" aria-pressed="false">EN</button>
+    <div class="topRight">
+      <a class="topLink" href="https://t.me/TrimaxionAgent" target="_blank" rel="noopener" data-i18n="topJournal">Живой журнал ↗</a>
+      <div class="langToggle" role="group" aria-label="Language">
+        <button type="button" id="langRu" aria-pressed="true">RU</button>
+        <button type="button" id="langEn" aria-pressed="false">EN</button>
+      </div>
     </div>
   </div>
 
   <nav class="flyNav" id="flyNav" aria-label="Разделы">
-    <a href="#how" data-i18n="navHow">Как работает</a>
-    <a href="#what" data-i18n="navWhat">Что внутри</a>
+    <a href="#journal" data-i18n="navJournal">Журнал</a>
+    <a href="#start" data-i18n="navStart">Старт</a>
+    <a href="#what" data-i18n="navWhat">Внутри</a>
     <a href="#manual" data-i18n="navManual">Руками</a>
     <a href="#screens" data-i18n="navScreens">Экраны</a>
     <a href="#num" data-i18n="navNum">Цифры</a>
-    <a href="#req" data-i18n="navReq">Требования</a>
-    <a href="#safe" data-i18n="navSafe">Безопасность</a>
+    <a href="#safe" data-i18n="navSafe">Защита</a>
     <a href="#faq" data-i18n="navFaq">FAQ</a>
     <a href="#risk" data-i18n="navRisk">Риски</a>
   </nav>
@@ -286,11 +356,16 @@
   <header class="hero">
     <div>
       <span class="shipDockFly"><img class="shipDock" src="./trimaxion.png" alt="" width="58" height="58" /></span>
-      <h1 data-i18n="h1">Торговый агент для BingX.<br /><span class="accent">Бесплатно</span> — взамен одной регистрации</h1>
+      <div class="livePillRow">
+        <a class="livePill" href="https://t.me/TrimaxionAgent" target="_blank" rel="noopener">
+          <span class="liveDot" aria-hidden="true"></span><span data-i18n="livePill">Живой журнал: @TrimaxionAgent</span>
+        </a>
+      </div>
+      <h1 data-i18n="h1">Торговый агент для BingX.<br /><span class="accent">Живой журнал</span> вместо обещаний</h1>
       <p class="lead" data-i18n="lead">
-        Автоматический бот торгует фьючерсы на твоём собственном счёте BingX — локально на твоём ПК,
-        под твоими ключами API. Тебе ничего платить не нужно: биржа платит мне комиссию с оборота,
-        твой тариф не меняется.
+        Автоматический бот торгует фьючерсы на твоём счёте BingX — локально на твоём ПК, под твоими
+        ключами. Каждый день в открытом канале — итоги живого счёта: сделки, просадки, минусовые дни.
+        Никаких «сигналов» и обещаний доходности.
       </p>
       <div class="heroChips">
         <span data-i18n="chip1">Риск 1–2% счёта на сделку</span>
@@ -298,11 +373,11 @@
         <span data-i18n="chip3">Ключ без права вывода</span>
       </div>
       <div class="ctaRow">
-        <a id="refLink" class="btn btnPrimary" href="#" rel="nofollow noopener" data-i18n="cta">Зарегистрироваться по ссылке</a>
-        <a class="btn btnGhost" href="#how" data-i18n="cta2">Как это работает</a>
+        <a class="btn btnPrimary" href="https://t.me/TrimaxionAgent" target="_blank" rel="noopener" data-i18n="cta">Смотреть живой журнал →</a>
+        <a class="btn btnGhost" href="#start" data-i18n="cta2">Забрать сборку</a>
       </div>
       <p class="micro" data-i18n="microUnderCta">
-        Регистрация по ссылке — единственное условие. Код приглашения можно ввести и вручную.
+        Регистрация по ссылке — единственное условие бесплатной сборки. Код приглашения можно ввести и вручную.
       </p>
       <p class="alignNote" data-i18n="alignedNote">
         Мне платит биржа — комиссию с торгового оборота приглашённых, а не доля прибыли и не сбор
@@ -324,14 +399,59 @@
     </div>
   </header>
 
-  <section id="how" aria-labelledby="h2how">
-    <div class="secHead"><span class="secIdx">01 /</span><h2 id="h2how" data-i18n="howTitle">Как это работает</h2></div>
+  <section id="journal" aria-labelledby="h2journal">
+    <div class="secHead"><span class="secIdx">01 /</span><h2 id="h2journal" data-i18n="jTitle">Живой журнал вместо обещаний</h2></div>
+    <div class="journalGrid">
+      <div>
+        <p class="journalLead" data-i18n="jLead">
+          Каждый день в открытом канале — итоги живого счёта: результат за сутки, закрытые сделки,
+          сколько в плюс, просадка от пика. Минусовые дни — как есть, без вырезания.
+        </p>
+        <h3 class="kicker" data-i18n="jCheck">Проверь сам</h3>
+        <div class="proofList">
+          <div class="proofRow"><span class="idx">01</span><div><b data-i18n="p1t">Свой счёт</b><span class="d" data-i18n="p1d">Агент торгует на твоём счёте BingX. Деньги никуда не переводятся — ни нам, ни «в управление».</span></div></div>
+          <div class="proofRow"><span class="idx">02</span><div><b data-i18n="p2t">Свои ключи</b><span class="d" data-i18n="p2d">Ключ создаёшь ты сам: «чтение + фьючерсы», право вывода выключено. Вывести средства таким ключом физически нельзя.</span></div></div>
+          <div class="proofRow"><span class="idx">03</span><div><b data-i18n="p3t">Свой журнал</b><span class="d" data-i18n="p3d">Каждая сделка, ордер и P&amp;L видны в приложении и в истории биржи. Сверяй с журналом владельца — он в канале.</span></div></div>
+          <div class="proofRow"><span class="idx">04</span><div><b data-i18n="p4t">Выключается одной кнопкой</b><span class="d" data-i18n="p4d">Нажал стоп — агент не открывает новых сделок; стопы и тейки уже стоят на бирже.</span></div></div>
+        </div>
+        <p class="proofNote" data-i18n="jProofNote">
+          Проверка на случайность: 400 случайных прогонов на том же окне и стартовом капитале — ни один
+          не приблизился к результату бота; настройки после проверки не менялись.
+        </p>
+      </div>
+      <aside class="journalCard" aria-label="Живой журнал в Telegram">
+        <div class="jcHead">
+          <img class="jcAvatar" src="./channel-logo.png" alt="" width="46" height="46" />
+          <div>
+            <div class="jcName" data-i18n="jCardName">Trimaxion Agent</div>
+            <div class="jcHandle">@TrimaxionAgent</div>
+          </div>
+          <span class="jcBadge" data-i18n="jCardBadge">живой журнал</span>
+        </div>
+        <ul class="jcList">
+          <li><span class="tick">›</span><span data-i18n="j1">Ежедневно: результат за сутки, сделки, в плюс / в минус, просадка</span></li>
+          <li><span class="tick">›</span><span data-i18n="j2">Минусовые дни — как есть, без вырезания</span></li>
+          <li><span class="tick">›</span><span data-i18n="j3">Кривая счёта — на этой странице, с датами</span></li>
+          <li><span class="tick">›</span><span data-i18n="j4">Только проценты и факты из журнала — без обещаний</span></li>
+        </ul>
+        <a class="btn btnPrimary" href="https://t.me/TrimaxionAgent" target="_blank" rel="noopener" data-i18n="jCardCta">Открыть живой журнал →</a>
+        <p class="micro" data-i18n="jCardNote">Канал-дневник, а не «сигналы»: подписка ничего не стоит и ни к чему не обязывает.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="start" aria-labelledby="h2start">
+    <div class="secHead"><span class="secIdx">02 /</span><h2 id="h2start" data-i18n="startTitle">Как забрать сборку</h2></div>
     <ol class="steps">
-      <li><span class="idx">01→</span><div><b data-i18n="s1t">Регистрация на BingX</b><span data-i18n="s1d">По ссылке выше (или код вручную) — без этого бесплатной сборки нет.</span></div></li>
+      <li><span class="idx">01→</span><div><b data-i18n="s1t">Регистрация на BingX</b><span data-i18n="s1d">По ссылке ниже (или код вручную) — без этого бесплатной сборки нет.</span></div></li>
       <li><span class="idx">02→</span><div><b data-i18n="s2t">Депозит и API-ключ</b><span data-i18n="s2d">Ключ с правами «чтение + фьючерсы», право вывода — выключить. Ключи остаются у тебя.</span></div></li>
       <li><span class="idx">03→</span><div><b data-i18n="s3t">Скачивание и установка</b><span data-i18n="s3d">Приложение само читает UID по твоим API-ключам. После регистрации по ссылке установи программу — активация подтянется автоматически, обычно в течение часа. Присылать UID и писать никому не нужно; если программа уже запущена, она подхватит активацию сама.</span></div></li>
       <li><span class="idx">04→</span><div><b data-i18n="s4t">Запуск</b><span data-i18n="s4d">Вставил ключи → нажал старт. Агент сам скачает историю, поставит стопы и тейки на бирже, начнёт вести корзину.</span></div></li>
     </ol>
+    <div class="startCta">
+      <a id="refLink" class="btn btnPrimary" href="#" rel="nofollow noopener" data-i18n="startRefCta">Зарегистрироваться по ссылке</a>
+      <span class="micro" data-i18n="startIntro">Бесплатно: оплаты и подписок нет. Регистрация на BingX по ссылке — обязательное условие сборки.</span>
+    </div>
     <div class="dlRows">
       <div class="dlRow">
         <a id="dlSetup" class="btn btnGhost dlBtn" href="#">
@@ -351,7 +471,7 @@
   </section>
 
   <section id="what" aria-labelledby="h2what">
-    <div class="secHead"><span class="secIdx">02 /</span><h2 id="h2what" data-i18n="whatTitle">Что внутри</h2></div>
+    <div class="secHead"><span class="secIdx">03 /</span><h2 id="h2what" data-i18n="whatTitle">Что внутри</h2></div>
     <div class="featGrid">
       <div class="featRow"><span class="tick">✓</span><div><b data-i18n="f1t">Локально, не «в облаке»</b><div data-i18n="f1d">Программа работает на твоём Windows-ПК. Серверов посередине нет: ключи никуда не отправляются, кроме API самой биржи.</div></div></div>
       <div class="featRow"><span class="tick">✓</span><div><b data-i18n="f2t">Стопы и тейки на бирже</b><div data-i18n="f2d">SL/TP выставляются ордерами на BingX — срабатывают, даже если закрыл программу.</div></div></div>
@@ -359,11 +479,13 @@
       <div class="featRow"><span class="tick">✓</span><div><b data-i18n="f4t">Мелкие тейки, высокий винрейт</b><div data-i18n="f4d">Короткий тейк-профит и жёсткий стоп — много маленьких плюсов вместо редких больших.</div></div></div>
       <div class="featRow"><span class="tick">✓</span><div><b data-i18n="f5t">Ключ без права вывода</b><div data-i18n="f5d">Деньги остаются на твоём счёте. Ключ физически не умеет выводить — только торговать.</div></div></div>
       <div class="featRow"><span class="tick">✓</span><div><b data-i18n="f6t">Один хозяин счёта</b><div data-i18n="f6d">Агент держит «аренду» на книгу ордеров: никаких двойных выставлений и конфликтов, один процесс — один писатель.</div></div></div>
+      <div class="featRow"><span class="tick">✓</span><div><b data-i18n="f7t">Свой журнал и статистика</b><div data-i18n="f7d">Каждая сделка, P&amp;L, винрейт, просадка и кривая — на одном экране приложения, по закрытой книге.</div></div></div>
+      <div class="featRow"><span class="tick">✓</span><div><b data-i18n="f8t">И руками тоже можно</b><div data-i18n="f8d">Тот же интерфейс работает как обычный терминал: робота можно не включать вообще.</div></div></div>
     </div>
   </section>
 
   <section id="manual" aria-labelledby="h2manual">
-    <div class="secHead"><span class="secIdx">03 /</span><h2 id="h2manual" data-i18n="manTitle">Робот не обязателен: можно торговать руками</h2></div>
+    <div class="secHead"><span class="secIdx">04 /</span><h2 id="h2manual" data-i18n="manTitle">Робот не обязателен: можно торговать руками</h2></div>
     <p class="micro" data-i18n="manIntro" style="margin:-8px 0 14px">
       Это не «одна кнопка». Тот же интерфейс работает как обычный терминал: график, каналы,
       калькулятор размера, постановка стопа и тейка. Робота можно не включать вообще — или включать
@@ -378,7 +500,7 @@
   </section>
 
   <section id="screens" aria-labelledby="h2screens">
-    <div class="secHead"><span class="secIdx">04 /</span><h2 id="h2screens" data-i18n="scrTitle">Экраны программы</h2></div>
+    <div class="secHead"><span class="secIdx">05 /</span><h2 id="h2screens" data-i18n="scrTitle">Экраны программы</h2></div>
     <p class="micro" data-i18n="scrIntro" style="margin:-8px 0 16px">
       Снимки с рабочего счёта, декабрь 2026. Денежные суммы в кадрах скрыты — на вашем счёте будут ваши.
       Кадры показывают интерфейс и логику, а не обещание результата. Нажмите на снимок, чтобы открыть крупно.
@@ -420,42 +542,43 @@
           <span data-i18n="sc3d">172 включённых символа и состояние каждого: программа показывает, чего ждёт по каждому инструменту, вместо «угадывания» входа.</span>
         </figcaption>
       </figure>
-      <figure class="shot">
-        <a class="shotRu" href="img/ui-insights-ru.jpg" target="_blank" rel="noopener">
-          <img class="shotRu" src="img/ui-insights-ru.jpg" alt="Экран Инсайты: самодиагностика контура — строки ok и info" data-i18n-alt="sc4alt" loading="lazy" width="1600" height="900" />
-        </a>
-        <a class="shotEn" href="img/ui-insights-en.jpg" target="_blank" rel="noopener">
-          <img class="shotEn" src="img/ui-insights-en.jpg" alt="Экран Инсайты: самодиагностика контура — строки ok и info" data-i18n-alt="sc4alt" loading="lazy" width="1600" height="900" />
-        </a>
+      <figure class="shot shotDiag">
+        <div class="diagWrap">
+          <div class="diagHead"><b data-i18n="dgHead">Insights · самодиагностика</b><span class="diagSub">10:04:38</span></div>
+          <div class="diagRow"><span class="diagTag ok">ok</span><div><b data-i18n="dg1t">Один писатель книги ордеров</b><span class="d" data-i18n="dg1d">Ордера ставит и снимает только один процесс — без дублей.</span></div></div>
+          <div class="diagRow"><span class="diagTag ok">ok</span><div><b data-i18n="dg2t">Строки сканера свежие</b><span class="d" data-i18n="dg2d">Последний скан — секунды назад, зависших строк нет.</span></div></div>
+          <div class="diagRow"><span class="diagTag info">info</span><div><b data-i18n="dg3t">Баны биржи за 24 часа</b><span class="d" data-i18n="dg3d">Под лимитом, запас есть.</span></div></div>
+          <div class="diagRow"><span class="diagTag ok">ok</span><div><b data-i18n="dg4t">Охрана проверена</b><span class="d" data-i18n="dg4d">Последний проход — в норме.</span></div></div>
+        </div>
         <figcaption>
           <b data-i18n="sc4t">Инсайты — самодиагностика</b>
-          <span data-i18n="sc4d">Один писатель книги ордеров, баны BingX за 24 часа, проверка охраны, свежесть строк сканера. Если что-то не так — строка красная здесь, а не выясняется потом на счёте.</span>
+          <span data-i18n="sc4d">Один писатель книги ордеров, свежесть строк сканера, баны биржи и охрана — статусы на одном экране. Если что-то не так, строка красная здесь, а не выясняется потом на счёте.</span>
         </figcaption>
       </figure>
     </div>
   </section>
 
   <section id="num" aria-labelledby="h2num">
-    <div class="secHead"><span class="secIdx">05 /</span><h2 id="h2num" data-i18n="numTitle">Честные цифры</h2></div>
+    <div class="secHead"><span class="secIdx">06 /</span><h2 id="h2num" data-i18n="numTitle">Честные цифры</h2></div>
     <p class="micro" data-i18n="numNote" style="margin:-8px 0 14px">
       Технические метрики прогона: симуляция на истории 2026 года плюс реальные сделки на счёте.
       Симуляции и исторические тесты не гарантируют результатов в будущем.
     </p>
     <div class="numGrid">
       <div class="numCell"><div class="num">1–2%</div><div class="numLabel" data-i18n="n0">счёта — риск на одну сделку: жёсткий стоп, короткий тейк</div></div>
-      <div class="numCell"><div class="num" id="maxDd">−25%</div><div class="numLabel" data-i18n="n1">максимальная просадка от пика за весь прогон (симуляция + реальные сделки)</div></div>
-      <div class="numCell"><div class="num" id="testDays">336</div><div class="numLabel" data-i18n="n7">дней непрерывного теста одной конфигурации, без переписывания истории</div></div>
+      <div class="numCell"><div class="num" id="maxDd">−27%</div><div class="numLabel" data-i18n="n1">максимальная просадка от пика за весь прогон (симуляция + реальные сделки)</div></div>
+      <div class="numCell"><div class="num" id="testDays">343</div><div class="numLabel" data-i18n="n7">дней непрерывного теста одной конфигурации, без переписывания истории</div></div>
       <div class="numCell"><div class="num">24/7</div><div class="numLabel" data-i18n="n2">агент сканирует рынок и ведёт позиции, пока включён ПК</div></div>
       <div class="numCell"><div class="num">170+</div><div class="numLabel" data-i18n="n4">пар сканируются круглосуточно, вход по готовому сигналу</div></div>
       <div class="numCell"><div class="num">$100+</div><div class="numLabel" data-i18n="n6">минимальный депозит, ниже — полы биржи режут размер сделок</div></div>
       <div class="numCell numCell--pair">
         <div class="numPair">
           <div>
-            <div class="num" id="pf">—</div>
+            <div class="num" id="pf">1.99</div>
             <div class="numLabel" data-i18n="n9">профит-фактор по дневным доходностям кривой (симуляция + реальные сделки)</div>
           </div>
           <div>
-            <div class="num" id="sharpe">3.8</div>
+            <div class="num" id="sharpe">4.4</div>
             <div class="numLabel" data-i18n="n8">коэффициент Шарпа по дневным доходностям того же прогона (без безрисковой ставки)</div>
           </div>
         </div>
@@ -464,7 +587,7 @@
   </section>
 
   <section id="req" aria-labelledby="h2req">
-    <div class="secHead"><span class="secIdx">06 /</span><h2 id="h2req" data-i18n="reqTitle">Что нужно</h2></div>
+    <div class="secHead"><span class="secIdx">07 /</span><h2 id="h2req" data-i18n="reqTitle">Что нужно</h2></div>
     <div style="border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px">
       <div style="color:var(--muted);font-size:14px" data-i18n="reqList">
         Windows 10/11 (64-bit) · аккаунт BingX, созданный по ссылке · депозит от $100 ·
@@ -477,7 +600,7 @@
   </section>
 
   <section id="safe" aria-labelledby="h2safe">
-    <div class="secHead"><span class="secIdx">07 /</span><h2 id="h2safe" data-i18n="safeTitle">Дополнительные меры осторожности — по желанию</h2></div>
+    <div class="secHead"><span class="secIdx">08 /</span><h2 id="h2safe" data-i18n="safeTitle">Дополнительные меры осторожности — по желанию</h2></div>
     <p class="micro" data-i18n="safeIntro" style="margin:-8px 0 14px">
       Всё это не обязательно. Минимум для запуска — один пункт ниже (ключ без права вывода).
       Остальное — если хочется ещё сильнее изолировать счёт или есть сомнения.
@@ -491,7 +614,7 @@
   </section>
 
   <section id="faq" aria-labelledby="h2faq">
-    <div class="secHead"><span class="secIdx">08 /</span><h2 id="h2faq">FAQ</h2></div>
+    <div class="secHead"><span class="secIdx">09 /</span><h2 id="h2faq">FAQ</h2></div>
     <details>
       <summary data-i18n="q1">Почему бесплатно? В чём подвох?</summary>
       <p data-i18n="a1">Подвоха нет: биржа платит мне комиссию с оборота приглашённых — из своей комиссионной маржи, не из твоей прибыли и не из твоих убытков. Твой тариф торговли не меняется. Твою прибыль я не делю. Мне выгодно, чтобы твой счёт жил долго и рос: убыточный счёт закрывают, и комиссий с него больше нет.</p>
@@ -518,16 +641,24 @@
     </details>
     <details>
       <summary data-i18n="q7">Как я докажу, что зарегистрировался по ссылке, и как активируется программа?</summary>
-      <p data-i18n="a7">Код приглашения — один раз при регистрации. Дальше всё автоматически: приложение само читает UID твоего API-ключа, а после регистрации по ссылке UID попадает в список активации — обычно в течение часа. Присылать UID и писать не нужно. Telegram — только для связи: для работы программы аккаунт в нём не обязателен.</p>
+      <p data-i18n="a7">Код приглашения — один раз при регистрации. Дальше всё автоматически: приложение само читает UID твоего API-ключа, а после регистрации по ссылке UID попадает в список активации — обычно в течение часа. Присылать UID и писать не нужно. Канал в Telegram — это дневник результатов; для работы программы аккаунт в нём не обязателен.</p>
     </details>
     <details>
       <summary data-i18n="q8">Боюсь запускать чужие файлы. Чем ты это решаешь?</summary>
       <p data-i18n="a8">Тем, что файлы можно проверить до запуска. Для Setup и портативного zip в репозитории опубликованы SHA-256 (SECURITY.md) — можешь сверить хэш одной строкой в PowerShell. Каждый релиз прогоняется через VirusTotal: ссылка на отчёт по хэшу файла — в SECURITY.md и в описании релиза, 70+ антивирусов видны до скачивания. Портативная версия вообще без установщика: распаковал в папку и запустил. Ключи уходят только на API биржи; вывод по ключу обязан быть выключен. Если хочется проверить ключи до запуска — в релизе есть необязательная открытая проверялка (папка checker в репозитории), но для активации она не нужна.</p>
     </details>
+    <details>
+      <summary data-i18n="q9">Чем это отличается от «сигналов» в Telegram?</summary>
+      <p data-i18n="a9">«Сигналы» — это чужие рекомендации, которые ты сам исполняешь и сам отвечаешь за вход. Здесь программа сама торгует на твоём счёте по проверенным правилам, а в канале — не сигналы, а дневник результатов владельца: его можно сверять со своим счётом.</p>
+    </details>
+    <details>
+      <summary data-i18n="q10">Как убедиться, что результаты не нарисованы?</summary>
+      <p data-i18n="a10">Полностью — только своим счётом: на витрине кривая — симуляция года плюс реальные сделки, в канале — ежедневные итоги с датами и минусовыми днями. Когда запустишь, каждая сделка будет видна в приложении и в истории BingX; сверь её с журналом.</p>
+    </details>
   </section>
 
   <section id="risk" class="riskBox" aria-labelledby="h2risk">
-    <div class="secHead" style="border-top:0;padding-top:0;margin-bottom:10px"><span class="secIdx">09 /</span><h2 id="h2risk" data-i18n="riskTitle">Риски</h2></div>
+    <div class="secHead" style="border-top:0;padding-top:0;margin-bottom:10px"><span class="secIdx">10 /</span><h2 id="h2risk" data-i18n="riskTitle">Риски</h2></div>
     <p data-i18n="riskText">
       Торговля фьючерсами с плечом — деятельность с высоким риском. Возможна потеря всей суммы на счёте.
       Прошлые результаты не гарантируют будущую доходность. Программа — инструмент, а не инвестиционный совет.
@@ -536,7 +667,7 @@
   </section>
 
   <footer>
-    <span data-i18n="footer">Trimaxion Agent — независимое программное обеспечение, не связанное с биржей BingX. Упоминания BingX относятся только к совместимости через официальный API. Не является инвестиционной рекомендацией. Сборка бесплатна: оплаты и подписок нет. <a href="https://github.com/ValeryMatsiukevich/TrimaxionAgent/blob/main/SECURITY.md" style="color:var(--accent)">Безопасность и SHA-256 файлов</a>.</span>
+    <span data-i18n="footer">Trimaxion Agent — независимое программное обеспечение, не связанное с биржей BingX. Упоминания BingX относятся только к совместимости через официальный API. Не является инвестиционной рекомендацией. Сборка бесплатна: оплаты и подписок нет. <a href="https://t.me/TrimaxionAgent" style="color:var(--accent)">Живой журнал: @TrimaxionAgent</a> · <a href="https://t.me/TrimaxionAgentChat" style="color:var(--accent)">Чат поддержки</a> · <a href="https://github.com/ValeryMatsiukevich/TrimaxionAgent/blob/main/SECURITY.md" style="color:var(--accent)">Безопасность и SHA-256 файлов</a>.</span>
   </footer>
 </div>
 
@@ -562,26 +693,47 @@
     en: {
       brand: 'Trimaxion Agent',
       skip: 'Skip',
-      h1: 'A trading agent for BingX.<br /><span class="accent">Free</span> — for one signup',
-      lead: 'An automated bot trades futures on your own BingX account — locally on your PC, under your own API keys. You pay nothing: the exchange pays me a commission on trading volume, your fees stay the same.',
+      topJournal: 'Live journal ↗',
+      navJournal: 'Journal', navStart: 'Start', navWhat: 'Inside', navManual: 'Manual', navScreens: 'Screens', navNum: 'Numbers', navSafe: 'Safety', navFaq: 'FAQ', navRisk: 'Risks',
+      livePill: 'Live journal: @TrimaxionAgent',
+      h1: 'A trading agent for BingX.<br /><span class="accent">A live journal</span> instead of promises',
+      lead: 'An automated bot trades futures on your own BingX account — locally on your PC, under your own API keys. Every day the open channel posts the live account\'s results: trades, drawdowns, losing days. No "signals" and no return promises.',
       chip1: 'Risk 1–2% of the account per trade',
       chip2: 'Stops and targets are exchange orders',
       chip3: 'API key without withdrawal rights',
-      cta: 'Sign up via the link',
-      cta2: 'How it works',
-      microUnderCta: 'Signing up via the link is the only condition. The invite code can also be entered manually.',
+      cta: 'Watch the live journal →',
+      cta2: 'Get the build',
+      microUnderCta: 'Signing up via the link is the only condition for the free build. The invite code can also be entered manually.',
       alignedNote: 'The exchange pays me a commission on the invited users\' trading volume — not a share of your profit, not a cut of your losses. So my interest is simple: your account should live long and stay in profit — a losing account gets closed, and the fees stop.',
       curveCap: '2026 simulation + real trades · return since start, %',
       curveNote: 'From Jan 1 to Nov 11 — an instrument run of the current configuration over the year\'s history (a SIMULATION, not live trading); from Nov 12 — real trades of the current version. The real account has traded since Apr 26, 2026. Not a promise of returns.',
       curveAria: 'Return curve 2026: simulation and real trades on the live account, percent since start',
-      howTitle: 'How it works',
-      s1t: 'BingX signup', s1d: 'Via the link above (or the code manually) — otherwise there is no free build.',
+      jTitle: 'A live journal instead of promises',
+      jLead: 'Every day the open channel posts the live account\'s results: the day\'s return, closed trades, how many were profitable, drawdown from peak. Losing days included as they are — nothing cut out.',
+      jCheck: 'Check it yourself',
+      p1t: 'Your own account', p1d: 'The agent trades on your own BingX account. No money is transferred anywhere — not to us, not "under management".',
+      p2t: 'Your own keys', p2d: 'You create the key yourself: "read + futures", withdrawal disabled. This key physically cannot withdraw funds.',
+      p3t: 'Your own journal', p3d: 'Every trade, order and P&L is visible in the app and in the exchange history. Compare it with the owner\'s journal in the channel.',
+      p4t: 'Switched off with one button', p4d: 'Press stop — the agent opens no new trades; stops and targets already sit on the exchange.',
+      jProofNote: 'Randomness check: 400 random runs over the same window and starting capital — none came close to the bot\'s result; settings were not changed after the test.',
+      jCardName: 'Trimaxion Agent',
+      jCardBadge: 'live journal',
+      j1: 'Daily: the day\'s result, trades, wins / losses, drawdown',
+      j2: 'Losing days as they are — nothing cut out',
+      j3: 'The account curve — on this page, with dates',
+      j4: 'Only percentages and journal facts — no promises',
+      jCardCta: 'Open the live journal →',
+      jCardNote: 'A journal channel, not "signals": subscribing costs nothing and commits you to nothing.',
+      startTitle: 'How to get the build',
+      s1t: 'BingX signup', s1d: 'Via the link below (or the code manually) — otherwise there is no free build.',
       s2t: 'Deposit and API key', s2d: 'A key with "read + futures" permissions, withdrawal disabled. The keys stay yours.',
       s3t: 'Download & install', s3d: 'The app reads the UID from your API key itself. After signing up via the link, install the app — activation arrives automatically, usually within an hour. There is no UID to send and nobody to message; if the app is already running, it picks up the activation on its own.',
+      s4t: 'Launch', s4d: 'Paste the keys → press start. The agent downloads history, places stops and take-profits on the exchange, and starts managing the basket.',
+      startRefCta: 'Sign up via the link',
+      startIntro: 'Free: no payments or subscriptions. Signing up on BingX via the link is the condition for the build.',
       dlSetup: 'Download the Windows build (Setup)',
       dlPortable: 'Portable version (zip, no installation)',
       dlTrust: 'If you want, verify the SHA-256 with a one-line PowerShell command and open the VirusTotal report for the hash — all hashes and links are in <a href="https://github.com/ValeryMatsiukevich/TrimaxionAgent/blob/main/SECURITY.md" style="color:var(--accent)">SECURITY.md</a>.',
-      s4t: 'Launch', s4d: 'Paste the keys → press start. The agent downloads history, places stops and take-profits on the exchange, and starts managing the basket.',
       whatTitle: 'What is inside',
       f1t: 'Local, not "cloud"', f1d: 'The program runs on your Windows PC. No middleman servers: keys go nowhere except the exchange API itself.',
       f2t: 'Stops and targets live on the exchange', f2d: 'SL/TP are placed as orders on BingX — they trigger even if you close the program.',
@@ -589,48 +741,8 @@
       f4t: 'Small targets, high win rate', f4d: 'A short take-profit and a tight stop — many small wins instead of rare big ones.',
       f5t: 'Key without withdrawal rights', f5d: 'Money stays in your account. The key physically cannot withdraw — only trade.',
       f6t: 'One owner of the account', f6d: 'The agent holds a "lease" on the order book: no double order placement, one process — one writer.',
-      numTitle: 'Honest numbers',
-      numNote: 'Technical metrics of the run: a simulation over the 2026 history plus real trades on the live account. Simulations and historical tests do not guarantee future results.',
-      n1: 'maximum peak-to-trough drawdown over the whole run (simulation + real trades)',
-      n8: 'Sharpe ratio on the daily returns of the same run (risk-free rate zero)',
-      n9: 'profit factor on the curve\'s daily returns (simulation + real trades)',
-      n7: 'days of a continuous test of one configuration, no history rewriting',
-      n2: 'the agent scans the market and manages positions while your PC is on',
-      n3: 'one configuration running continuously, no history rewriting',
-      n3v: '10.5 mo',
-      n4: 'pairs scanned around the clock, entry on a ready signal',
-      n5: 'entries per day on ready signals',
-      n0: 'of the account — risk per single trade: tight stop, short target',
-      n6: 'minimum deposit, below it exchange floors shrink order size',
-      reqTitle: 'What you need',
-      reqList: 'Windows 10/11 (64-bit) · a BingX account created via the link · deposit from $100 · an API key with "read + futures", no withdrawal · the PC stays on while the agent works (exchange-side stops/TPs trigger without it). Check yourself that BingX is available in your country: the service may be unavailable or restricted by local law — complying with those rules is your responsibility.',
-      q1: 'Why free? Where is the catch?',
-      a1: 'There is none: the exchange pays me a commission on the invited users\' trading volume — out of its own fee margin, not out of your profit and not out of your losses. Your trading fees do not change. I take no share of your profits. I benefit from your account living long and growing: a losing account gets closed, and the fees stop.',
-      q2: 'Can you see my money or withdraw?',
-      a2: 'No. You create the key yourself with "read + futures trading" rights, withdrawal disabled. The money stays in your account — this key physically cannot withdraw it.',
-      q3: 'Can I lose money?',
-      a3: 'Yes. These are leveraged futures: losing streaks happen. Stops are small, but serial losses are real. Trade only what you are ready to lose.',
-      q4: 'Does the PC have to run 24/7?',
-      a4: 'The agent scans the market and manages positions while the PC is on. Stops and take-profits sit as orders on the exchange and trigger on their own even if the program is off.',
-      q5: 'Antivirus complains about the file?',
-      a5: 'The build has no paid code signature, so SmartScreen may warn you. Normal for small projects; per-release file hashes and VirusTotal reports are published, and the key checker\'s code is open.',
-      q6: 'What about Linux / Mac / phone?',
-      a6: 'Windows PC only for now. The phone agent is a separate project.',
-      q7: 'How do I prove I signed up via the link, and how does the program activate?',
-      a7: "The invite code — once at signup. After that it is automatic: the app reads the UID of your API key itself, and after sign-up via the link the UID enters the activation list — usually within an hour. There is no UID to send and nobody to message. Telegram is only for contact: a Telegram account is not required for the app to work.",
-      q8: 'Afraid of running unknown files? How do you address that?',
-      a8: 'By making the files verifiable before you run them. SHA-256 checksums for the Setup and the portable zip are published in SECURITY.md — you can verify the hash with a one-line PowerShell command. Every release is scanned on VirusTotal: the per-hash report link sits in SECURITY.md and in the release notes, so 70+ engines are visible before you download. The portable build needs no installer at all: unzip and run. Keys go only to the exchange API, and withdrawal must be disabled on the key. If you want to check the keys beforehand, the release also has an optional open checker (the checker folder in the repository), but activation does not need it.',
-      riskTitle: 'Risks',
-      riskText: 'Leveraged futures trading is high-risk activity. Total loss of the account balance is possible. Past performance does not guarantee future returns. The program is a tool, not investment advice. You are responsible for your keys, your deposit and your decision to start.',
-      safeTitle: 'Optional extra precautions',
-      safeIntro: 'None of this is required. The only real minimum is the last item below (a key without withdrawal rights). The rest is for those who want stronger isolation or simply have doubts.',
-      sf1t: 'A dedicated BingX sub-account', sf1d: 'If convenient, create a sub-account for the agent and keep only the capital you allocated for automated trading there. Your main balance then stays separate.',
-      sf2t: 'A separate environment: a VPS or a Windows account', sf2d: 'You can run the agent on an inexpensive Windows VPS or in a separate Windows user account — useful if your main PC holds crypto wallets or important work sessions.',
-      sf3t: 'IP whitelist', sf3d: 'Optional: when creating the key, bind it to the static IP of your PC or VPS — then the key cannot work from another address.',
-      sf4t: 'A key without withdrawal rights', sf4d: 'The only mandatory one: "read" + "futures trading" permissions, withdrawals disabled. The keys live in the .env file on your PC and go only to open-api.bingx.com.',
-      footer: 'Trimaxion Agent is independent software, not connected with the BingX exchange. Mentions of BingX refer only to API compatibility. Not investment advice. The build is free: no payments or subscriptions. <a href="https://github.com/ValeryMatsiukevich/TrimaxionAgent/blob/main/SECURITY.md" style="color:var(--accent)">Security & SHA-256 checksums</a>.',
-      navManual: 'Manual',
-      navScreens: 'Screens',
+      f7t: 'Your own journal and stats', f7d: 'Every trade, P&L, win rate, drawdown and the curve — on one app screen, from the closed book.',
+      f8t: 'And you can trade by hand', f8d: 'The same interface works as an ordinary terminal: you can leave the bot off entirely.',
       manTitle: 'The bot is optional: you can trade by hand',
       manIntro: 'This is not a one-button box. The same interface works as an ordinary terminal: chart, channels, position-size calculator, stop and target placement. You can leave the bot off entirely — or switch it on when convenient and trade alongside it by hand.',
       man1t: 'A manual trade in two clicks',
@@ -653,9 +765,53 @@
       sc3d: '172 enabled symbols and the state of each: the program shows what it is waiting for on every instrument instead of guessing entries.',
       sc3alt: 'Scanner screen: the list of enabled symbols with WAIT statuses',
       sc4t: 'Insights — self-diagnostics',
-      sc4d: 'A single writer of the order book, BingX bans over the last 24 hours, a guard check, freshness of scanner rows. If something is wrong, the row is red here — instead of surfacing later on the account.',
-      sc4alt: 'Insights screen: circuit self-diagnostics checklist with ok and info rows',
-      navHow: 'How it works', navWhat: 'Inside', navNum: 'Numbers', navReq: 'Requirements', navSafe: 'Security', navFaq: 'FAQ', navRisk: 'Risks'
+      sc4d: 'A single writer of the order book, fresh scanner rows, exchange bans and the guard — statuses on one screen. If something is wrong, the row is red here instead of surfacing later on the account.',
+      dgHead: 'Insights · self-diagnostics',
+      dg1t: 'One order-book writer', dg1d: 'Only one process places and cancels orders — no duplicates.',
+      dg2t: 'Scanner rows are fresh', dg2d: 'The last scan was seconds ago, no stale rows.',
+      dg3t: 'Exchange bans in 24h', dg3d: 'Below the limit, with headroom.',
+      dg4t: 'Guard checked', dg4d: 'The last pass is normal.',
+      numTitle: 'Honest numbers',
+      numNote: 'Technical metrics of the run: a simulation over the 2026 history plus real trades on the live account. Simulations and historical tests do not guarantee future results.',
+      n1: 'maximum peak-to-trough drawdown over the whole run (simulation + real trades)',
+      n8: 'Sharpe ratio on the daily returns of the same run (risk-free rate zero)',
+      n9: 'profit factor on the curve\'s daily returns (simulation + real trades)',
+      n7: 'days of a continuous test of one configuration, no history rewriting',
+      n2: 'the agent scans the market and manages positions while your PC is on',
+      n4: 'pairs scanned around the clock, entry on a ready signal',
+      n0: 'of the account — risk per single trade: tight stop, short target',
+      n6: 'minimum deposit, below it exchange floors shrink order size',
+      reqTitle: 'What you need',
+      reqList: 'Windows 10/11 (64-bit) · a BingX account created via the link · deposit from $100 · an API key with "read + futures", no withdrawal · the PC stays on while the agent works (exchange-side stops/TPs trigger without it). Check yourself that BingX is available in your country: the service may be unavailable or restricted by local law — complying with those rules is your responsibility.',
+      q1: 'Why free? Where is the catch?',
+      a1: 'There is none: the exchange pays me a commission on the invited users\' trading volume — out of its own fee margin, not out of your profit and not out of your losses. Your trading fees do not change. I take no share of your profits. I benefit from your account living long and growing: a losing account gets closed, and the fees stop.',
+      q2: 'Can you see my money or withdraw?',
+      a2: 'No. You create the key yourself with "read + futures trading" rights, withdrawal disabled. The money stays in your account — this key physically cannot withdraw it.',
+      q3: 'Can I lose money?',
+      a3: 'Yes. These are leveraged futures: losing streaks happen. Stops are small, but serial losses are real. Trade only what you are ready to lose.',
+      q4: 'Does the PC have to run 24/7?',
+      a4: 'The agent scans the market and manages positions while the PC is on. Stops and take-profits sit as orders on the exchange and trigger on their own even if the program is off.',
+      q5: 'Antivirus complains about the file?',
+      a5: 'The build has no paid code signature, so SmartScreen may warn you. Normal for small projects; per-release file hashes and VirusTotal reports are published, and the key checker\'s code is open.',
+      q6: 'What about Linux / Mac / phone?',
+      a6: 'Windows PC only for now. The phone agent is a separate project.',
+      q7: 'How do I prove I signed up via the link, and how does the program activate?',
+      a7: "The invite code — once at signup. After that it is automatic: the app reads the UID of your API key itself, and after sign-up via the link the UID enters the activation list — usually within an hour. There is no UID to send and nobody to message. The Telegram channel is a results journal; a Telegram account is not required for the app to work.",
+      q8: 'Afraid of running unknown files? How do you address that?',
+      a8: 'By making the files verifiable before you run them. SHA-256 checksums for the Setup and the portable zip are published in SECURITY.md — you can verify the hash with a one-line PowerShell command. Every release is scanned on VirusTotal: the per-hash report link sits in SECURITY.md and in the release notes, so 70+ engines are visible before you download. The portable build needs no installer at all: unzip and run. Keys go only to the exchange API, and withdrawal must be disabled on the key. If you want to check the keys beforehand, the release also has an optional open checker (the checker folder in the repository), but activation does not need it.',
+      q9: 'How is this different from "signals" in Telegram?',
+      a9: '"Signals" are someone else\'s recommendations that you execute yourself and answer for. Here the program itself trades on your account by tested rules, and the channel is not signals but the owner\'s results journal: you can compare it with your own account.',
+      q10: 'How can I be sure the results are not painted?',
+      a10: 'Fully — only with your own account: the landing curve is a year\'s simulation plus real trades, the channel posts daily results with dates and losing days. Once you run it, every trade is visible in the app and in BingX history; compare it with the journal.',
+      riskTitle: 'Risks',
+      riskText: 'Leveraged futures trading is high-risk activity. Total loss of the account balance is possible. Past performance does not guarantee future returns. The program is a tool, not investment advice. You are responsible for your keys, your deposit and your decision to start.',
+      safeTitle: 'Optional extra precautions',
+      safeIntro: 'None of this is required. The only real minimum is the last item below (a key without withdrawal rights). The rest is for those who want stronger isolation or simply have doubts.',
+      sf1t: 'A dedicated BingX sub-account', sf1d: 'If convenient, create a sub-account for the agent and keep only the capital you allocated for automated trading there. Your main balance then stays separate.',
+      sf2t: 'A separate environment: a VPS or a Windows account', sf2d: 'You can run the agent on an inexpensive Windows VPS or in a separate Windows user account — useful if your main PC holds crypto wallets or important work sessions.',
+      sf3t: 'IP whitelist', sf3d: 'Optional: when creating the key, bind it to the static IP of your PC or VPS — then the key cannot work from another address.',
+      sf4t: 'A key without withdrawal rights', sf4d: 'The only mandatory one: "read" + "futures trading" permissions, withdrawals disabled. The keys live in the .env file on your PC and go only to open-api.bingx.com.',
+      footer: 'Trimaxion Agent is independent software, not connected with the BingX exchange. Mentions of BingX refer only to API compatibility. Not investment advice. The build is free: no payments or subscriptions. <a href="https://t.me/TrimaxionAgent" style="color:var(--accent)">Live journal: @TrimaxionAgent</a> · <a href="https://t.me/TrimaxionAgentChat" style="color:var(--accent)">Support chat</a> · <a href="https://github.com/ValeryMatsiukevich/TrimaxionAgent/blob/main/SECURITY.md" style="color:var(--accent)">Security & SHA-256 checksums</a>.'
     }
   };
 
@@ -720,7 +876,7 @@
   // (правило слоёв чисел). ЦИФРА «+N%» и подпись берутся ИЗ CURVE при рендере — не хардкодятся,
   // иначе каждый день публикации делал бы статистику устаревшей.
   /* Обновление кривой: node scripts/update-landing-curve.mjs (симуляция b26 + реальные сделки) */
-  /* CURVE:BEGIN */ /* units:usd */
+/* CURVE:BEGIN */ /* units:usd */
   var CURVE = [
     [20456,100],[20456,100],[20456,100],[20456,100.17],[20456,100.17],[20457,100.17],[20457,100.17],[20457,100.17],[20458,98.36],[20458,98.36],
     [20458,99.17],[20458,99.17],[20458,99.17],[20458,99.17],[20458,99.17],[20459,99.17],[20459,99.17],[20459,99.17],[20459,100.89],[20459,102.56],
