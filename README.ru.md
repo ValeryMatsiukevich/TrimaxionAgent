@@ -33,9 +33,8 @@ Windows-ПК под вашими собственными API-ключами (б
 Снимки с рабочего счёта, декабрь 2026, окно 30 дней. Денежные суммы в кадрах скрыты — на вашем
 счёте будут ваши.
 
-Ещё два экрана: [Сканер](img/ui-scanner-ru.jpg) — состояние 172 символов и почему входа пока
-нет; [Инсайты](img/ui-insights-ru.jpg) — самодиагностика
-контура: один писатель книги ордеров, баны BingX за 24 часа, проверка охраны.
+Ещё один экран: [Сканер](img/ui-scanner-ru.jpg) — состояние 172 символов и почему входа пока
+нет.
 
 ## Как это работает
 
@@ -68,6 +67,7 @@ BUY/SELL с расчётом маржи, плеча, номинала и рис�
 
 ## Ссылки
 
+- Живой журнал (Telegram): https://t.me/TrimaxionAgent
 - Лендинг: https://valerymatsiukevich.github.io/TrimaxionAgent/
 - Релиз: https://github.com/ValeryMatsiukevich/TrimaxionAgent/releases/latest
 - Связь: чат техподдержки https://t.me/TrimaxionAgentChat · автор https://t.me/Azvm9999
